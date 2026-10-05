@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Regenerative Futures Fund (RFF)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #F3FBFA;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#F3FBFA">
+    <p class="eyebrow">Case Study 2 · Complex Collaboration in Practice</p>
+    <h1>Regenerative Futures Fund (RFF)</h1>
+    
+  </div>
+  <div class="context"><p>The Regenerative Futures Fund is a £15m pooled fund and experimental grant-making programme for communities in Edinburgh, focused on enabling new futures rooted in justice. The funding will give grassroots organisations, collectives and movements the opportunity to think and plan for the long-term, tackling the root causes of poverty, racism and the environmental crisis. It was initiated by Leah Black (while seconded to EVOC before the Fund started to be hosted by Foundation Scotland) through a partnership involving The Robertson Trust, Foundation Scotland, Turn2us Edinburgh Trust, William Grant Foundation, Corra Foundation, The National Lottery Community Fund, Scottish Government, City of Edinburgh Council, Capital City Partnership, Esmee Fairbairn Foundation, and Creative Informatics @ The University of Edinburgh.</p>
+<p>Borne out of frustration around the limitations of short-term funding, the fund sought to challenge traditional philanthropic approaches by putting resource allocation and governance into the hands of a Residents Panel - a diverse group of local people with lived experience of poverty and racism. From the outset, the fund aimed to centre community leadership, question inherited power dynamics, and allow the purpose and structure of the programme to evolve through collaboration.</p></div>
+<h2>What’s being disrupted?</h2>
+<p>For Leah, the work was about building a <strong>governance ecosystem</strong> - a living system of relationships between funders, residents, institutional hosts and others: not just distributing decisions, but <strong>shaping how power, responsibility and learning were held collectively</strong>. Some of the key things being disrupted in this approach are:</p>
+<ul>
+<li>How issues are understood and by whom: from single-point to system features, and doing capacity building and training across the city.</li>
+<li>How funders collaborate: developing a pooled fund and participating in different components of the governance system e.g. the enabling board.</li>
+<li>Where power to allocate is held: through using alternative governance structures, for example the resident leadership panel.</li>
+<li>Where sensemaking happens: facilitated spaces, peer learning, feedback loops.</li>
+<li>How to develop a shared legal framework: through an ecosystem agreement (in development)</li>
+</ul>
+<h2>What it looked like in practice</h2>
+<p>During the development phase Leah worked with End Poverty Edinburgh (a residents group), community organisations and funders to co-design the fund. They worked together to create funding themes - poverty, climate breakdown and racial justice, which emerged through shared dialogue - as well as making presentations to funders and thinking through how the fund should operate. During the operational phase, the Regenerative Futures Fund Residents Panel was recruited. The panel has been supported by Aala Ross and Andy Hyde to meet regularly and make decisions about how funding will be allocated. They were trained in frameworks like <a href="https://regenerativefuturesfund.org.uk/news-and-notes/three-horizons-how-we-are-using-this">Three Horizons</a> to support futures thinking and a focus on upstream systems change rather than crisis response.</p>
+<p>Meanwhile, Leah worked behind the scenes and across boundaries - <strong>weaving relationships</strong> with funders, hosting organisations and civic institutions. She describes her role as holding political space, building trust, and acting as a translator between different worlds. Her employment model - being seconded and then being hosted within a well-networked organisation and working physically from the Edinburgh Futures Institute - gave her the reach and legitimacy to do this.</p>
+<p>Much of the work was invisible: building alignment with funders, calming anxieties, and pacing the project to protect relationships.</p>
+<p>“Moving faster can damage relationships. You need to hold your nerve.”</p>
+<p>Funders were not just spectators. Several individuals within funder institutions played critical enabling roles - showing up as <strong>co-designers</strong> and demonstrating a willingness to learn, shift power and take reputational risks.</p>
+<h2>What changed along the way</h2>
+<p>Leah didn’t begin with a fully formed idea of what the fund would become. She spoke about “surrendering into co-design with an open mind,” and how the direction shifted as new people came into the partnership. The goals and values of the project evolved in tandem with its participants. You can read more about the <a href="https://leah-black.medium.com/developing-a-regenerative-futures-fund-6-the-ingredients-96717e3f1d43">initial ingredients</a> on <a href="https://leah-black.medium.com/">Leah’s blog</a>, and how the participation, decision-making and learning flows have evolved through their <a href="https://regenerativefuturesfund.org.uk/join-us/governance-ecosystem">governance ecosystem</a>, a way of bringing a variety of groups together that would normally be in a hierarchy.</p>
+<p>They learnt to <strong>let go of premature structure</strong>. Leah emphasised that the governance approach they ended up with couldn’t have been designed in advance - it had to be discovered through dialogue and experimentation.</p>
+<p>“We couldn’t have just made up a structure like this at the start. It had to come out of conversations.”</p>
+<p>As the work unfolds, they are moving towards developing their “ecosystem agreement” - a flexible governance document that partners will gradually sign, co-created over time.</p>
+<p>The idea of <strong>governance as a social process</strong>, rather than a fixed structure, became clearer over time. So did the understanding that <strong>funders must be willing to change</strong> if they want to enact any real systems change.</p>
+<p>“We’re never going to change systems if the people who hold resources, power and influence aren’t committed to enabling change themselves.”</p>
+<p>The boundaries of the work have shifted. For instance, when reviewing funding proposals, the Residents Panel wanted to build a wider network of funded organisations rather than selecting just a few to be funded. The project design has evolved in response to this.</p>
+<h2>What was hard</h2>
+<ul>
+<li><strong>Pacing</strong> the work slowly enough to protect trust - especially when external timelines pushed for speed. Patience is needed.</li>
+<li><strong>Invisible labour</strong> - particularly the political and emotional work of bridging institutions, listening across difference, and building safety. Connecting with the change-makers within organisations who could get senior-level buy-in was crucial.</li>
+</ul>
+<p>Others frequently commented on Leah’s skills and intuition in doing this work. She is quick to instead point to the <strong>importance of knowing your limits and bringing others into the mix</strong>.</p>
+<h2>Insights and tips</h2>
+<ul>
+<li><strong>Let structures emerge</strong> through relationship, not assumption.</li>
+<li><strong>Be political and strategic</strong> - especially when working with funders and in how you open doors with mainstream institutions.</li>
+<li><strong>Build trust in multiple directions</strong> - not just between “community” and “funder”, but across the entire system.</li>
+<li><strong>Hold your nerve</strong> - and allow time for the work to unfold. It takes resource and flexible funding to support this kind of time-intensive approach.</li>
+</ul>
+<p><strong>Support participants to bring both systems thinking and lived experience.</strong> One without the other won’t shift anything.</p>
+<h2>Looking ahead</h2>
+<p>The Fund is exploring how to sustain its principles beyond the pilot phase. The Residents Panel want to go further, bringing the funded organisations into a wider learning and peer network - which could shift the scale of the programme again.</p>
+<p>Leah sees huge potential for this work to inspire other forms of regenerative funding and place-based change, but warns that <strong>deep system change requires more than tweaking old models</strong>. It demands that institutions change themselves too.</p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/learnings-from-the-field#case-studies</span>
+  </footer>
+</body>
+</html>

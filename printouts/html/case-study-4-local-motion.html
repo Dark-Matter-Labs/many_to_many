@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Local Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #F3FBFA;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#F3FBFA">
+    <p class="eyebrow">Case Study 4 · Complex Collaboration in Practice</p>
+    <h1>Local Motion</h1>
+    
+  </div>
+  <div class="context"><p>Local Motion is a long-term collaboration between six UK communities and a group of major funders, focused on tackling the root causes of social injustice. It’s an ambitious initiative attempting to shift not just what gets done, but how funding, collaboration and accountability work in practice, based on the belief that deeper collaboration leads to deeper, more lasting change. </p>
+<p>As Director of Collaboration, Kathleen Kelly has played a central role in supporting this system-wide shift. She works across all six areas and with the national funder group, helping to shape the conditions for collaborative governance - holding space for experimentation, building shared infrastructure, and supporting people to practise new ways of working.</p></div>
+<h2>What’s being disrupted?</h2>
+<ul>
+<li>How funders relate to places, and vice versa: for example through building mutually supportive relationships and thinking in broader terms than financial value, including the role of communities and funders in decision-making processes, and accessing funder capability building programmes.</li>
+<li>How to organise within and across places doing locally-rooted change work: for example distributed protocols, delegated local resources, cross-site coherence, governance structures that include local coordination and stewardship and higher level national strategic stewardship.</li>
+<li>How to approach decision-making: i.e. away from traditional power hierarchies to locally-delegated groups and community experts by experience, inclusive decision-making through sociocracy and CoResolve Deep Democracy and supporting people with lived experience to participate (e.g. Poverty Truth Commissions, People’s Assembly and other lived experience networks).</li>
+<li>How to do capability building across places and funders: for example through a systems learning academy, Deep in Place and Practice bespoke support, learning summits and action learning sets.</li>
+<li>How to do contracting: for example through aligning hard and soft agreements and testing collaborative commissioning processes with places.</li>
+</ul>
+<p>For Kathleen, complex collaborative governance is about aligning the relational and the structural. It’s not just about distributing decisions, but about ensuring that <strong>the ‘soft’ aspects of collaboration - trust, culture, learning - are reflected in the ‘hard’ architecture of legal agreements and governance protocols</strong>.</p>
+<p>“I was drawn to the challenge of marrying the soft governance of creating space with the hard legal contracting. That’s the frontier of the work.”</p>
+<p>She sees Many-to-Many as a practice of <strong>holding multiple tensions at once</strong>: trust and clarity, autonomy and commitment, emergence and accountability. It also means creating enough scaffolding to allow people to practise and grow - without closing things down too early.</p>
+<h2>What it looked like in practice</h2>
+<p>Local Motion was originally initiated by funder chief executives who could see the failures of the funding system and wanted to model a different way of doing philanthropy and support self-sustaining change in places.They recognised that if the answers were easy this work would not be needed. Funders wanted to support the untapped and under-resourced potential of communities to make change and learn how funders could best work with local communities, beyond simply funding work. Each place started by coming up with local visions for their place, bringing in things that matter to their communities. Local Motion then supported national and local partners to develop shared purpose, values and decision-making approaches over time. Kathleen’s work spanned coaching, deep listening, relational design, and co-creating light governance structures that could be adapted by local teams.</p>
+<p>One important focus is <strong>conflict</strong> - not avoiding it, but preparing for it and seeing it as a signal that is helping to surface something that needs to change. <strong>Co-designing an agreed group alliance</strong> to help participants identify who, and how, they want to be together as a group and how they want to navigate tensions when they surface is crucial. This is part of a broader commitment to <strong>learning infrastructure</strong>, including a “learning academy” that offers space for reflection and skills development across the network.</p>
+<p>Rather than imposing a governance model, the emphasis is on <strong>practising in context</strong> - supporting people to develop their own capabilities, language, and confidence. Funders are not external to this: in Local Motion supported funders to show up differently in a collaborative space.</p>
+<p>“Funders were learning too - they were invited into the uncertainty of emergent work, not just watching it from a distance.”</p>
+<p>Kathleen’s background in coaching helps her bring <strong>emotional literacy and vulnerability</strong> into the work - naming what was difficult, modelling reflection, and supporting others to do the same.</p>
+<h2>What changed along the way</h2>
+<p>Kathleen began with clarity around her facilitation skillset and developed her coaching skills, but the depth of the work led her to re-evaluate what capability was really needed for deep, relational, systems collaboration. She came to see that <strong>many people hadn’t had a chance to practise systems focused facilitation in safe, supported environments</strong> - especially when it came to relational work around power.</p>
+<p>“People think you have to be perfect to facilitate these things, so they don’t get the chance to practise new skills in a safe way.”</p>
+<p>This insight pushed her to focus not just on the governance structures, but on the <strong>conditions for practice</strong> - what needed to be in place for people to grow into the work. That included patient timelines, peer spaces, bespoke support and back-end infrastructure that didn’t replicate top-down dynamics. She shared the analogy of a gentle slope into the sea - how if you go too fast it’s overwhelming, so you need just enough structure to balance safety with a sense of getting stuff done. Kathleen often found herself <strong>supporting people through personal and political shifts</strong>, not just project work - holding space for discomfort, uncertainty, and reimagining what was possible.</p>
+<h2>What was hard</h2>
+<ul>
+<li><strong>Balancing three dimensions of the work</strong> - governance, deep conversation, and delivery - without any one dominating. Not trying to do everything at once, but juggling these step-by-step.</li>
+<li><strong>Making the relational labour visible and valued</strong>, both in communities and within the funding system.</li>
+<li><strong>Supporting others to create from ambiguity</strong> - often without clear templates or paths. This requires working on ourselves as well as working on our relationships with those we are creating change with and the wider systems that we operate within.</li>
+</ul>
+<p><strong>Paying attention to power </strong>- This shows up in multiple, overlapping ways. It can be about traditional hierarchical power, but sometimes this is about who is the source of creative control and how that is clearly passed on e.g. from funders to places, from national to local. Other times,it is about how external power dynamics are reflected within the group or system you’re working with.</p>
+<h2>Insights and tips</h2>
+<ul>
+<li><strong>Name and practise for conflict early.</strong> Conflict is normal, but it’s important to be prepared to hold it. People leaned into Co-Resolve Deep Democracy as an inclusive decision-making and conflict resolution process in Local Motion.</li>
+<li><strong>Hold space for capability-building.</strong> Learning how to keep learning (and unlearning!) is part of the work, and supporting local people to feel equipped to hold change processes themselves.</li>
+<li><strong>Invite funders into the uncertainty.</strong> Don’t treat them as external actors and value the work of bridge-building between worlds.</li>
+<li><strong>Keep the structure light but real.</strong> Enough to orient and protect - not enough to constrain. There is an art to discerning how ready people are for different interventions.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Local Motion continues to evolve across its six sites. Kathleen’s role - and the wider learning academy - helped to plant seeds of capacity, care and curiosity in each place. The long-term question is not just whether governance can be reimagined, but whether the system can <strong>grow the kinds of people, networks and practices needed to sustain it into the future</strong>.</p>
+<p>She sees the potential for this approach to ripple beyond Local Motion - but only if funders, institutions and communities are willing to do the powerful but slow, relational, sometimes painful work of <strong>changing how change happens</strong>.</p>
+<p><em>“We need to give people just enough structure to take risks - and to know when to ask for help.”</em></p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/learnings-from-the-field#case-studies</span>
+  </footer>
+</body>
+</html>
