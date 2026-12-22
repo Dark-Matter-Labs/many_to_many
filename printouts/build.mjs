@@ -16,7 +16,6 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(process.cwd());
-const PUBLIC = join(ROOT, 'public');
 const OUT = join(ROOT, 'printouts', 'html');
 mkdirSync(OUT, { recursive: true });
 
@@ -46,7 +45,8 @@ const esc = (s = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const fileUrl = (rel) => pathToFileURL(join(PUBLIC, rel.replace(/^\//, ''))).href;
+// Relative to printouts/html, so the pages work in any copy of the repo.
+const publicUrl = (path) => encodeURI('../../public/' + path.replace(/^\//, ''));
 
 // ---------------------------------------------------------------------------
 // Portable Text -> HTML (for Sanity case studies)
@@ -154,7 +154,7 @@ function renderReflectionBody(content) {
       out.push('</div>');
     } else if (item.type === 'image') {
       out.push(
-        `<figure class="inline-img"><img src="${fileUrl(item.src)}" alt="${esc(item.alt || '')}" />` +
+        `<figure class="inline-img"><img src="${publicUrl(item.src)}" alt="${esc(item.alt || '')}" />` +
           (item.credit ? `<figcaption>Photo: ${esc(item.credit)}</figcaption>` : '') +
           `</figure>`,
       );
@@ -622,7 +622,7 @@ for (const doc of TIPS) {
 const refMod = await import(pathToFileURL(join(ROOT, 'app/(front-end)/journey/reflections/data.js')).href);
 for (const r of refMod.reflections) {
   const portrait = r.portrait
-    ? `<figure class="portrait"><img src="${fileUrl(r.portrait)}" alt="${esc(r.author)}" />` +
+    ? `<figure class="portrait"><img src="${publicUrl(r.portrait)}" alt="${esc(r.author)}" />` +
       (r.portraitCredit ? `<figcaption>Photo: ${esc(r.portraitCredit)}</figcaption>` : '') +
       `</figure>`
     : '';
