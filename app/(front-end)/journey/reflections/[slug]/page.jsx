@@ -53,7 +53,7 @@ function Paragraph({ para, className = 'text-regular text-grey-600 mb-4' }) {
   }
   if (para.interviewer) {
     return (
-      <p className={`text-regular mb-4 font-semibold italic text-blue-800`}>
+      <p className={`text-regular mb-4 font-semibold text-blue-800 italic`}>
         {para.text}
       </p>
     );
@@ -106,6 +106,7 @@ export default async function ReflectionStoryPage({ params }) {
             src={reflection.portrait}
             alt={reflection.author}
             fill
+            sizes="32vw"
             className={`${reflection.portraitFit || 'object-cover'} ${reflection.portraitPosition || 'object-top'}`}
             priority
           />
@@ -126,7 +127,11 @@ export default async function ReflectionStoryPage({ params }) {
                 {reflection.subtitle}
               </p>
               {intro?.paragraphs?.map((p, i) => (
-                <Paragraph key={i} para={p} className="text-regular text-grey-600 mt-4" />
+                <Paragraph
+                  key={i}
+                  para={p}
+                  className="text-regular text-grey-600 mt-4"
+                />
               ))}
             </div>
           </div>
@@ -145,6 +150,7 @@ export default async function ReflectionStoryPage({ params }) {
                           src={item.src}
                           alt={item.alt}
                           fill
+                          sizes="(max-width: 740px) 100vw, 700px"
                           className="object-cover"
                         />
                       </div>
@@ -172,7 +178,7 @@ export default async function ReflectionStoryPage({ params }) {
               })}
 
               {reflection.outro && (
-                <p className="text-regular font-semibold text-blue-800 italic mt-8 border-t border-blue-400 pt-8">
+                <p className="text-regular mt-8 border-t border-blue-400 pt-8 font-semibold text-blue-800 italic">
                   {reflection.outro}
                 </p>
               )}

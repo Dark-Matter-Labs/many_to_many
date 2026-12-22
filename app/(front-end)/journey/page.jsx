@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -18,10 +19,15 @@ function CircularStories({
   return (
     <div className="relative mx-auto my-20 sm:my-0">
       {/* Circular image overlapping the circular div */}
-      <div
-        className="absolute -top-16 left-1/2 h-[189px] w-[300px] -translate-x-1/2 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${imageSrc})` }}
-      />
+      <div className="absolute -top-16 left-1/2 h-[189px] w-[300px] -translate-x-1/2">
+        <Image
+          src={imageSrc}
+          alt=""
+          fill
+          sizes="300px"
+          className="object-cover"
+        />
+      </div>
 
       {/* Circular content container */}
       <div className="bg-grey-50 flex aspect-square h-[377.32px] w-[377.32px] flex-col items-center justify-center rounded-[427px] px-10 pt-14 shadow-[0_3.535px_8.837px_0_rgba(0,95,255,0.30)]">
@@ -29,9 +35,12 @@ function CircularStories({
         <p className="text-small text-grey-600 mb-6 max-w-[420px] leading-6">
           {subtitle}
         </p>
-        <button className="text-regular hover:bg-dark-blue rounded-full bg-blue-800 px-6 py-2 text-white">
-          <Link href={buttonLink}>{buttonText}</Link>
-        </button>
+        <Link
+          href={buttonLink}
+          className="text-regular hover:bg-dark-blue inline-block rounded-full bg-blue-800 px-6 py-2 text-white"
+        >
+          {buttonText}
+        </Link>
       </div>
     </div>
   );

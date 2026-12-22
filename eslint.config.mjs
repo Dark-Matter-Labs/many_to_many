@@ -12,6 +12,14 @@ const compat = new FlatCompat({
 const eslintConfig = [
   { ignores: ['.next/**', '.claude/**', '.claire/**', 'public/**'] },
   ...compat.extends('next/core-web-vitals'),
+  {
+    rules: {
+      'no-undef': 'error',
+      'react/jsx-no-undef': 'error',
+      'react/jsx-uses-vars': 'error',
+      'no-unused-vars': 'warn',
+    },
+  },
 ];
 
 export default eslintConfig;

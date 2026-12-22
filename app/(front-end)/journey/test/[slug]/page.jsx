@@ -1,5 +1,7 @@
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { detailMetadata } from '@/lib/site';
 import { sanityFetch } from '@/sanity/lib/client';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -19,12 +21,21 @@ const test_detail_query = `
     testNumber,
     whatWasTested,
     whatWasNotTested,
-    linkedTools[]->{ _id, title, description, type, slug }
+    linkedTools[]->{ _id, title, description, type, slug, availability }
   }`;
 
 const test_slugs_query = `
   *[_type == "test" && defined(slug.current)]{ "slug": slug.current }
 `;
+
+// cache() lets generateMetadata and the page share one request.
+const getTest = cache((slug) =>
+  sanityFetch({
+    query: test_detail_query,
+    qParams: { slug },
+    tags: ['test', 'tool'],
+  }),
+);
 
 export async function generateStaticParams() {
   const tests = await sanityFetch({
@@ -36,63 +47,23 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const test = await sanityFetch({
-    query: `*[_type == "test" && slug.current == $slug][0]{
-      title,
-      description,
-      testNumber
-    }`,
-    tags: ['test'],
-    qParams: { slug },
+  const test = await getTest(slug);
+  if (!test) return { title: 'Test Not Found' };
+
+  const title = `Test ${test.testNumber}: ${test.title}`;
+  return detailMetadata({
+    title,
+    section: 'Journey',
+    description:
+      test.description ||
+      `${title} - learnings from developing the Many-to-Many system.`,
+    path: `/journey/test/${slug}`,
   });
-
-  if (!test) {
-    return {
-      title: 'Test Not Found',
-    };
-  }
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.manytomany.systems';
-  const description =
-    test.description ||
-    `Test ${test.testNumber}: ${test.title} - learnings from developing the Many-to-Many system.`;
-
-  return {
-    title: `Test ${test.testNumber}: ${test.title} | Journey`,
-    description,
-    alternates: {
-      canonical: `/journey/test/${slug}`,
-    },
-    openGraph: {
-      title: `Test ${test.testNumber}: ${test.title} | Many-to-Many System`,
-      description,
-      url: `/journey/test/${slug}`,
-      images: [
-        {
-          url: `${siteUrl}/m2m_cover.png`,
-          width: 1200,
-          height: 630,
-          alt: `Test ${test.testNumber}: ${test.title}`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `Test ${test.testNumber}: ${test.title} | Many-to-Many System`,
-      description,
-      images: [`${siteUrl}/m2m_cover.png`],
-    },
-  };
 }
 
 export default async function TestDetailPage({ params }) {
   const { slug } = await params;
-  const test = await sanityFetch({
-    query: test_detail_query,
-    qParams: { slug: slug },
-    tags: ['test'],
-  });
+  const test = await getTest(slug);
 
   if (!test) {
     notFound();
@@ -199,10 +170,11 @@ export default async function TestDetailPage({ params }) {
                       <p className="text-regular text-grey-600 mb-6 line-clamp-3">
                         {reflection.excerpt}
                       </p>
-                      <Link href={`/journey/reflections/${reflection.slug}`}>
-                        <button className="text-regular text-grey-50 hover:bg-dark-blue flex w-full cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-                          Read story →
-                        </button>
+                      <Link
+                        href={`/journey/reflections/${reflection.slug}`}
+                        className="text-regular text-grey-50 hover:bg-dark-blue flex w-full flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+                      >
+                        Read story →
                       </Link>
                     </div>
                   ))}

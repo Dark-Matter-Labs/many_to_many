@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
+import { Navbar } from '@/components/Navbar';
 import styles from './not-found.module.css';
 
 export default function NotFound() {

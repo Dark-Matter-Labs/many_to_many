@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useCallback, memo } from 'react';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { CurvedArrow } from './CurvedArrow';
 
@@ -14,27 +14,16 @@ const navLinks = [
   { title: 'Journey & Team', url: '/journey' },
 ];
 
-const Navbar = ({ activePage, transparent = false }) => {
+export const Navbar = ({ activePage }) => {
   const pathname = usePathname();
-  const isActive = useCallback(
-    (url, title) => {
-      if (activePage) return activePage === title;
-      if (!pathname) return false;
-      return pathname.startsWith(url);
-    },
-    [activePage, pathname],
-  );
+  const isActive = (url, title) =>
+    activePage ? activePage === title : pathname?.startsWith(url);
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = useCallback(() => setIsOpen((v) => !v), []);
-  const closeMenu = useCallback(() => setIsOpen(false), []);
+  const toggleMenu = () => setIsOpen((v) => !v);
+  const closeMenu = () => setIsOpen(false);
   return (
-    <nav
-      className={
-        'fixed top-0 left-0 z-50 w-full px-4 py-4 ' +
-        (transparent ? 'bg-transparent' : 'bg-transparent')
-      }
-    >
+    <nav className="fixed top-0 left-0 z-50 w-full bg-transparent px-4 py-4">
       <div className="relative mx-auto flex w-full max-w-[1351px] items-center justify-between rounded-[100px] bg-[#FBFBFF]/90 px-4 py-3 shadow-[0_2px_2px_0_rgba(251,251,255,0.90)_inset,0_-3px_4px_0_rgba(255,255,255,0.50)_inset,0_4px_4px_0_rgba(105,105,105,0.25),0_4px_20px_0_rgba(137,137,137,0.25)_inset] md:h-[87px] md:px-8">
         <Link
           href="/"
@@ -77,7 +66,9 @@ const Navbar = ({ activePage, transparent = false }) => {
 
         {/* Hamburger for tablet and smaller */}
         <button
-          aria-label="Open navigation menu"
+          type="button"
+          aria-label="Navigation menu"
+          aria-expanded={isOpen}
           className="ml-2 inline-flex items-center justify-center rounded-md p-2 text-[#5A5A5A] hover:text-[#005FFF] lg:hidden"
           onClick={toggleMenu}
         >
@@ -118,6 +109,3 @@ const Navbar = ({ activePage, transparent = false }) => {
     </nav>
   );
 };
-
-export { Navbar };
-export default memo(Navbar);

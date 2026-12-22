@@ -1,116 +1,79 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback, memo } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-const Card = memo(
-  ({ title, description, buttonText, url, gradient, index = 0 }) => {
-    const [pos, setPos] = useState({ x: 0, y: 0 });
-    const [hovering, setHovering] = useState(false);
-    const [isVisible, setIsVisible] = useState(false);
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-    const cardRef = useRef(null);
+const Card = ({ title, description, buttonText, url, gradient, index = 0 }) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef(null);
 
-    const handleMouseMove = useCallback((e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    }, []);
+  // The glow follows the cursor through CSS variables, so moving the mouse
+  // doesn't re-render the card.
+  const handleMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--glow-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--glow-y', `${e.clientY - rect.top}px`);
+  };
 
-    const handleMouseEnter = useCallback(() => setHovering(true), []);
-    const handleMouseLeave = useCallback(() => setHovering(false), []);
-
-    // Respect user preference for reduced motion
-    useEffect(() => {
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const updatePreference = () =>
-        setPrefersReducedMotion(mediaQuery.matches);
-      updatePreference();
-      mediaQuery.addEventListener?.('change', updatePreference);
-      return () => mediaQuery.removeEventListener?.('change', updatePreference);
-    }, []);
-
-    // Reveal on first intersection with optional stagger
-    useEffect(() => {
-      if (prefersReducedMotion) {
+  // Reveal on first intersection, staggered by index
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
         setIsVisible(true);
-        return;
-      }
-
-      const node = cardRef.current;
-      if (!node) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setIsVisible(true);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          root: null,
-          rootMargin: '0px 0px -10% 0px',
-          threshold: 0.15,
-        },
-      );
-
-      observer.observe(node);
-      return () => observer.disconnect();
-    }, [prefersReducedMotion]);
-
-    return (
-      <div
-        ref={cardRef}
-        className={`will-change-opacity relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 shadow-[0_4px_8px_rgba(90,99,90,0.3)] transition-all duration-500 ease-out will-change-transform hover:shadow-blue-800 ${
-          isVisible || prefersReducedMotion
-            ? 'translate-y-0 opacity-100'
-            : 'translate-y-4 opacity-0'
-        }`}
-        style={{
-          transitionDelay: prefersReducedMotion ? undefined : `${index * 90}ms`,
-        }}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        {/* Cursor-follow radial glow */}
-        <div
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${gradient} bg-none`}
-          // ^ `gradient` provides Tailwind's --tw-gradient-from/--tw-gradient-to vars.
-          // `bg-none` avoids Tailwind's linear gradient overriding our radial one.
-          style={{
-            opacity: hovering ? 0.9 : 0,
-            background: `radial-gradient(240px 240px at ${pos.x}px ${pos.y}px, var(--tw-gradient-from), var(--tw-gradient-to) 60%, transparent 70%)`,
-            filter: 'blur(20px)',
-          }}
-        />
-
-        {/* Ambient bottom blur (your original) */}
-        <div
-          className={`absolute bottom-0 left-0 h-1/2 w-full ${gradient} opacity-50 blur-3xl`}
-        />
-
-        <div className="relative z-10">
-          <h3 className="font-galosText mb-3 text-xl text-blue-600">{title}</h3>
-          <div className="text-grey-600 font-galosText text-sm leading-relaxed">
-            {description}
-          </div>
-        </div>
-
-        <Link
-          href={url}
-          className="font-galosText text-warm-grey hover:bg-dark-blue relative z-10 mt-4 inline-flex items-center gap-2 self-start rounded-full bg-blue-800 px-5 py-2 transition-colors"
-        >
-          {buttonText} <ArrowRight size={16} />
-        </Link>
-      </div>
+        observer.disconnect();
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.15 },
     );
-  },
-);
+    observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-Card.displayName = 'Card';
+  return (
+    <div
+      ref={cardRef}
+      className={`group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 shadow-[0_4px_8px_rgba(90,99,90,0.3)] transition-all duration-500 ease-out will-change-transform hover:shadow-blue-800 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+      }`}
+      style={{
+        transitionDelay: `${index * 90}ms`,
+      }}
+      onMouseMove={handleMouseMove}
+    >
+      {/* Cursor-follow radial glow */}
+      <div
+        className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-90 ${gradient} bg-none`}
+        // ^ `gradient` provides Tailwind's --tw-gradient-from/--tw-gradient-to vars.
+        // `bg-none` avoids Tailwind's linear gradient overriding our radial one.
+        style={{
+          background: `radial-gradient(240px 240px at var(--glow-x, 0) var(--glow-y, 0), var(--tw-gradient-from), var(--tw-gradient-to) 60%, transparent 70%)`,
+          filter: 'blur(20px)',
+        }}
+      />
+
+      {/* Ambient bottom blur (your original) */}
+      <div
+        className={`absolute bottom-0 left-0 h-1/2 w-full ${gradient} opacity-50 blur-3xl`}
+      />
+
+      <div className="relative z-10">
+        <h3 className="font-galosText mb-3 text-xl text-blue-600">{title}</h3>
+        <div className="text-grey-600 font-galosText text-sm leading-relaxed">
+          {description}
+        </div>
+      </div>
+
+      <Link
+        href={url}
+        className="font-galosText text-warm-grey hover:bg-dark-blue relative z-10 mt-4 inline-flex items-center gap-2 self-start rounded-full bg-blue-800 px-5 py-2 transition-colors"
+      >
+        {buttonText} <ArrowRight size={16} />
+      </Link>
+    </div>
+  );
+};
 
 const cardData = [
   {

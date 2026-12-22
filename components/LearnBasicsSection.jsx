@@ -68,14 +68,13 @@ export default function LearnBasicsSection() {
                     step by step with the Field Guide.
                   </p>
 
-                  <button className="bg-grey-50 text-regular flex items-center gap-1 rounded-full px-8 py-3 text-blue-800 transition-all duration-300 hover:bg-blue-400">
-                    <DownloadGate
-                      href="/M2M_System_Field_Guide.pdf"
-                      download="the Field Guide"
-                    >
-                      Read online →
-                    </DownloadGate>
-                  </button>
+                  <DownloadGate
+                    href="/M2M_System_Field_Guide.pdf"
+                    download="the Field Guide"
+                    className="bg-grey-50 text-regular flex w-fit items-center gap-1 rounded-full px-8 py-3 text-blue-800 transition-all duration-300 hover:bg-blue-400"
+                  >
+                    Read online →
+                  </DownloadGate>
                 </div>
               </div>
             </div>
@@ -108,11 +107,12 @@ export default function LearnBasicsSection() {
                     between the parts with the interactive tool.
                   </p>
 
-                  <button className="text-warm-grey text-regular hover:bg-dark-blue flex items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300">
-                    <Link href="/discover-the-system/interactive-overview">
-                      Open tool →
-                    </Link>
-                  </button>
+                  <Link
+                    href="/discover-the-system/interactive-overview"
+                    className="text-warm-grey text-regular hover:bg-dark-blue flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300"
+                  >
+                    Open tool →
+                  </Link>
                 </div>
               </div>
             </div>
@@ -171,15 +171,14 @@ export default function LearnBasicsSection() {
               complex work and/or who want to disrupt norms around value,
               ownership, risk and power.
             </p>
-            <button className="text-warm-grey text-regular hover:bg-dark-blue my-8 flex items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300">
-              <DownloadGate
-                href="/M2M_System_Field_Guide.pdf"
-                download="the Field Guide"
-                target="_self"
-              >
-                Download the Field Guide →
-              </DownloadGate>
-            </button>
+            <DownloadGate
+              href="/M2M_System_Field_Guide.pdf"
+              download="the Field Guide"
+              target="_self"
+              className="text-warm-grey text-regular hover:bg-dark-blue my-8 flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300"
+            >
+              Download the Field Guide →
+            </DownloadGate>
           </div>
         </div>
 
@@ -251,11 +250,12 @@ export default function LearnBasicsSection() {
               practice, these layers aren’t sequential steps with clear starts
               and stops; they are often messy, iterative, and entangled.
             </p>
-            <button className="text-warm-grey text-regular hover:bg-dark-blue my-8 flex items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300">
-              <Link href="/discover-the-system/interactive-overview">
-                Explore the Interactive System →
-              </Link>
-            </button>
+            <Link
+              href="/discover-the-system/interactive-overview"
+              className="text-warm-grey text-regular hover:bg-dark-blue my-8 flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300"
+            >
+              Explore the Interactive System →
+            </Link>
           </div>
         </div>
 

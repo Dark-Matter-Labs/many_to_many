@@ -1,9 +1,10 @@
 'use client';
 
 import { motion, useTransform, useMotionValueEvent } from 'framer-motion';
-import { useMemo, useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { interpolate } from 'flubber';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import styles from './CentralGraphic.module.css';
 
 // ---------- geometry ----------
@@ -30,7 +31,9 @@ const ROUNDED_SQUARE = `
   V${SIZE * 0.3} Q${SIZE * 0.1} ${SIZE * 0.15} ${SIZE * 0.25} ${SIZE * 0.15} Z
 `;
 const CIRCLE = `M${HALF} ${SIZE * 0.02} A${HALF * 0.8} ${HALF * 0.8} 0 1 1 ${HALF - 0.001} ${SIZE * 0.02} Z`;
-const END_CIRCLE = CIRCLE;
+
+const triToCircle = interpolate(TRIANGLE, CIRCLE, { maxSegmentLength: 2 });
+const sqToCircle = interpolate(ROUNDED_SQUARE, CIRCLE, { maxSegmentLength: 2 });
 
 // colours
 const ORANGE = '#FA691A';
@@ -50,17 +53,7 @@ const icons = [
 ];
 
 export default function CentralGraphic({ scrollYProgress }) {
-  // Detect mobile screen size
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 932);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const isMobile = useMediaQuery('(max-width: 932px)');
 
   // Track if we’re in State 1 for bounce animation
   const [isState1, setIsState1] = useState(true);
@@ -78,12 +71,6 @@ export default function CentralGraphic({ scrollYProgress }) {
 
   // Shapes appear (State 2)
   const shapesOpacity = useTransform(scrollYProgress, [0.15, 0.25], [0, 1]);
-
-  // blur timeline (for later stages) - only after icons have fully appeared
-  // const filter = useTransform(
-  //   useTransform(scrollYProgress, [0.95, 1], [0, 20]),
-  //   (v) => `blur(${v}px)`,
-  // );
 
   // text inside starting shapes
   const stageTextOpacity = useTransform(
@@ -110,32 +97,8 @@ export default function CentralGraphic({ scrollYProgress }) {
   const iconsOpacity = useTransform(scrollYProgress, [0.9, 1.0], [0, 1]);
   const iconsScale = useTransform(scrollYProgress, [0.9, 1.0], [0.5, 1]);
 
-  const backgroundCircleOpacity = useTransform(
-    morphProgress,
-    [0, 0.6],
-    [1, 0], // Fade out as shapes morph into circles
-  );
-
-  // final CTA overlay opacity
-  const finalTextOpacity = useTransform(scrollYProgress, [0.93, 1], [0, 1]);
-
-  // flubber interpolators
-  const triToCircle = useMemo(
-    () => interpolate(TRIANGLE, END_CIRCLE, { maxSegmentLength: 2 }),
-    [],
-  );
-  const sqToCircle = useMemo(
-    () => interpolate(ROUNDED_SQUARE, END_CIRCLE, { maxSegmentLength: 2 }),
-    [],
-  );
-  const ciToCircle = useMemo(
-    () => interpolate(CIRCLE, END_CIRCLE, { maxSegmentLength: 2 }),
-    [],
-  );
-
-  const dTriangle = useTransform(morphProgress, (t) => triToCircle(t));
-  const dSquare = useTransform(morphProgress, (t) => sqToCircle(t));
-  const dCircle = useTransform(morphProgress, (t) => ciToCircle(t));
+  const dTriangle = useTransform(morphProgress, triToCircle);
+  const dSquare = useTransform(morphProgress, sqToCircle);
 
   // colour morph → all blue at end
   const triFill = useTransform(
@@ -143,7 +106,6 @@ export default function CentralGraphic({ scrollYProgress }) {
     [0, 0.6, 1],
     [ORANGE, BLUE, BLUE],
   );
-  const sqFill = useTransform(morphProgress, [0, 0.6, 1], [BLUE, BLUE, BLUE]);
   const ciFill = useTransform(
     morphProgress,
     [0, 0.6, 1],
@@ -183,14 +145,14 @@ export default function CentralGraphic({ scrollYProgress }) {
     y: isMobile ? HALF * 0.2 : HALF * 0.5, // Bottom right moved up on mobile
   };
 
-  const lerp = (a, b) => useTransform(morphProgress, [0, 1], [a, b]);
+  const useLerp = (a, b) => useTransform(morphProgress, [0, 1], [a, b]);
 
-  const triX = lerp(triStart.x, topTarget.x);
-  const triY = lerp(triStart.y, topTarget.y);
-  const sqX = lerp(sqStart.x, blTarget.x);
-  const sqY = lerp(sqStart.y, blTarget.y);
-  const ciX = lerp(ciStart.x, brTarget.x);
-  const ciY = lerp(ciStart.y, brTarget.y);
+  const triX = useLerp(triStart.x, topTarget.x);
+  const triY = useLerp(triStart.y, topTarget.y);
+  const sqX = useLerp(sqStart.x, blTarget.x);
+  const sqY = useLerp(sqStart.y, blTarget.y);
+  const ciX = useLerp(ciStart.x, brTarget.x);
+  const ciY = useLerp(ciStart.y, brTarget.y);
 
   return (
     <motion.div
@@ -229,11 +191,6 @@ export default function CentralGraphic({ scrollYProgress }) {
               }
         }
       />
-
-      <div
-        className={styles.backgroundCircle}
-        style={{ opacity: backgroundCircleOpacity }}
-      ></div>
 
       {/* MORPHING SHAPES - wrapped in motion.div for overall opacity control */}
       <motion.div style={{ opacity: shapesOpacity }}>
@@ -291,7 +248,7 @@ export default function CentralGraphic({ scrollYProgress }) {
 
               <motion.g style={{ x: ciX, y: ciY }}>
                 <motion.path
-                  d={dCircle}
+                  d={CIRCLE}
                   fill={ciFill}
                   transform={`translate(${-SHIFT},${-SHIFT})`}
                   style={{ filter: 'drop-shadow(0 0 20px #FFF)' }}
@@ -329,7 +286,7 @@ export default function CentralGraphic({ scrollYProgress }) {
               <motion.g style={{ x: sqX, y: sqY }}>
                 <motion.path
                   d={dSquare}
-                  fill={sqFill}
+                  fill={BLUE}
                   transform={`translate(${-SHIFT},${-SHIFT})`}
                   style={{ filter: 'drop-shadow(0 0 20px #FFF)' }}
                 />

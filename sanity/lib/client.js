@@ -1,4 +1,5 @@
-import { createClient } from 'next-sanity';
+// Not 'next-sanity': its index ships ~57 kB of live-preview code to every page.
+import { createClient } from '@sanity/client';
 
 import { apiVersion, dataset, projectId, useCdn } from '../env';
 

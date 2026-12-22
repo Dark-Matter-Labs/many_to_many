@@ -1,4 +1,13 @@
-import dynamic from 'next/dynamic';
+import Image from 'next/image';
+import { CardGrid } from '@/components/CardGrid';
+import Footer from '@/components/Footer';
+import { Header } from '@/components/Header';
+import M2MAnimation from '@/components/IntroAnimation';
+import { Navbar } from '@/components/Navbar';
+import { OtherSections } from '@/components/OtherSections';
+import { SectionTitle } from '@/components/SectionTitle';
+import { SITE_URL } from '@/lib/site';
+
 export const metadata = {
   title: 'Many-to-Many: Governance & Tools for Systems Change',
   description:
@@ -28,21 +37,6 @@ export const metadata = {
     images: ['/m2m_cover.png'],
   },
 };
-import Image from 'next/image';
-import { Navbar } from '@/components/Navbar';
-const Header = dynamic(() =>
-  import('@/components/Header').then((m) => m.Header),
-);
-const M2MAnimation = dynamic(() => import('@/components/IntroAnimation'));
-const OtherSections = dynamic(() =>
-  import('@/components/OtherSections').then((m) => m.OtherSections),
-);
-const CardGrid = dynamic(() =>
-  import('@/components/CardGrid').then((m) => m.CardGrid),
-);
-import { SectionTitle } from '@/components/SectionTitle';
-
-import Footer from '@/components/Footer';
 
 const InfoBubble = ({ children }) => (
   <div className="font-galosText mb-4 max-w-3xl rounded-[70px] bg-white p-12 text-xl text-blue-800 drop-shadow-md drop-shadow-blue-800">
@@ -75,20 +69,7 @@ export default function HomePage() {
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               name: 'Many-to-Many System',
-              url:
-                process.env.NEXT_PUBLIC_SITE_URL ||
-                'https://www.manytomany.systems',
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate:
-                    (process.env.NEXT_PUBLIC_SITE_URL ||
-                      'https://www.manytomany.systems') +
-                    '/?q={search_term_string}',
-                },
-                'query-input': 'required name=search_term_string',
-              },
+              url: SITE_URL,
             }),
           }}
         />
@@ -386,24 +367,22 @@ export default function HomePage() {
             </div>
 
             <div className="container-main heading-md items-center justify-center py-10 text-blue-600 sm:flex">
-              <button className="text-grey-300 hover:bg-dark-blue mr-10 mb-4 rounded-full bg-blue-800 px-6 py-2 transition-colors">
-                <a
-                  href="https://form.typeform.com/to/jpm8rdp1"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Subscribe to the Newsletter →
-                </a>
-              </button>
-              <button className="text-grey-300 hover:bg-dark-blue mb-4 rounded-full bg-blue-300 px-6 py-2 transition-colors">
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://darkmatterlabs.org/privacy-policy"
-                >
-                  Privacy Policy →
-                </a>
-              </button>
+              <a
+                href="https://form.typeform.com/to/jpm8rdp1"
+                rel="noopener noreferrer"
+                target="_blank"
+                className="text-grey-300 hover:bg-dark-blue mr-10 mb-4 inline-block rounded-full bg-blue-800 px-6 py-2 transition-colors"
+              >
+                Subscribe to the Newsletter →
+              </a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://darkmatterlabs.org/privacy-policy"
+                className="text-grey-300 hover:bg-dark-blue mb-4 inline-block rounded-full bg-blue-300 px-6 py-2 transition-colors"
+              >
+                Privacy Policy →
+              </a>
             </div>
           </section>
         </div>

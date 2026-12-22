@@ -9,18 +9,6 @@
 }
 
 /* --- STAGE 2: Initial Shapes Layout (MODIFIED FOR OVERLAP) --- */
-.shape {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
-  font-weight: bold;
-  font-size: 0.9rem;
-  line-height: 1.2;
-  will-change: opacity, transform;
-}
 
 /* --- STAGE 3: Venn Diagram Layout (From your provided code) --- */
 .vennCircle {

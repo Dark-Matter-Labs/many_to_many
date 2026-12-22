@@ -53,20 +53,6 @@
   @apply font-galosText text-xs;
 }
 
-/* Grid background moved to Global Layout System section above */
-
-.grid-bg-alt {
-  background-color: #9cc1ff;
-  background-image:
-    linear-gradient(to right, #eef4ff 1px, transparent 1px),
-    linear-gradient(to bottom, #eef4ff 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.learnBg {
-  background: url('/learn-bg.svg') top no-repeat;
-}
-
 .curiousBg {
   background: url('/curious-bg.svg') center center no-repeat;
   background-size: min(1150px, 80vw);
@@ -138,26 +124,6 @@
   }
 }
 
-.testBg {
-  background: url('/test.svg') center center no-repeat;
-  background-size: cover;
-}
-
-/* For the glowing effect on quotes */
-.glow-bubble {
-  position: relative;
-}
-.glow-bubble::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 1.5rem; /* match the bubble's border-radius */
-  background: currentColor;
-  filter: blur(20px);
-  opacity: 0.4;
-  z-index: -1;
-}
-
 .scroll-top {
   scroll-margin-top: 120px;
 }
@@ -172,16 +138,8 @@
     0 -5px 5px rgba(0, 95, 255, 0.25);
 }
 
-.shadow-border {
-  box-shadow: 0 0 20px 0 #005fff inset;
-}
-
 .shadow-border-orange {
   box-shadow: 0 0 20px 0 #fa691a66 inset;
-}
-
-.shadow-hover {
-  box-shadow: 0 0 40px 0 rgba(0, 95, 255, 0.6);
 }
 
 .loader {
@@ -202,13 +160,6 @@
   100% {
     transform: rotate(360deg);
   }
-}
-
-.nav-bg {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(2px);
-  border-radius: 200px;
-  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* Global Layout System */
@@ -251,20 +202,6 @@
   }
 }
 
-/* Ensure smooth responsive behavior */
-@media (max-width: 639px) {
-  .container-main {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-/* Zero margin utility for specific divs */
-.container-main.no-margin {
-  padding-left: 0;
-  padding-right: 0;
-}
-
 /* Grid background sections - use padding instead of margin */
 .grid-bg {
   background-color: #fffefe;
@@ -276,7 +213,8 @@
   padding-right: 0;
 }
 
-/* Grid background with proper container */
+/* Not a duplicate of .container-main: the extra specificity overrides the
+   padding that page modules set on the same element. */
 .grid-bg .container-main {
   padding-left: 1rem;
   padding-right: 1rem;
@@ -308,47 +246,6 @@
     padding-left: 7.5rem; /* 120px */
     padding-right: 7.5rem; /* 120px */
   }
-}
-
-/* Legacy responsive containers for backward compatibility */
-.container-responsive {
-  width: 100%;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-
-/* Tablet and desktop container padding refinements */
-@media (min-width: 640px) {
-  .container-responsive {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
-}
-@media (min-width: 768px) {
-  .container-responsive {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-@media (min-width: 1024px) {
-  .container-responsive {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-
-/* Layout helpers */
-.stack-sm > * + * {
-  margin-top: 0.5rem;
-}
-.stack-md > * + * {
-  margin-top: 1rem;
-}
-.stack-lg > * + * {
-  margin-top: 1.5rem;
 }
 
 /* Media query tweaks for very small screens */
@@ -401,23 +298,6 @@
   }
 }
 
-/* span::first-letter {
-  text-transform: capitalize;
-} */
-
 * {
   scroll-behavior: smooth;
-}
-
-.journey-nav {
-  background:
-    linear-gradient(to bottom right, #daf8ff 0%, #fff 29%, #fff 43%) bottom
-      right / 50% 50% no-repeat,
-    linear-gradient(to bottom left, #daf8ff 0%, #fff 29%, #fff 43%) bottom
-      left / 50% 50% no-repeat,
-    linear-gradient(to top left, #daf8ff 0%, #fff 29%, #fff 43%) top left / 50%
-      50% no-repeat,
-    linear-gradient(to top right, #daf8ff 0%, #fff 29%, #fff 43%) top right /
-      50% 50% no-repeat;
-  height: 67px;
 }

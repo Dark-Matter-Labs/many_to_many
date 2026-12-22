@@ -1,13 +1,34 @@
 'use client';
 
 import SanityImage from '@/components/SanityImage';
-import { useMemo } from 'react';
+import { demandMailto } from '@/lib/site';
 import { urlForImage } from '@/sanity/lib/image';
 import styles from './ToolDetail.module.css';
 import DownloadGate from '@/components/downloads/DownloadGate';
 
-function ImageLink({ isTool, href, download, onOpen, children }) {
-  if (isTool) {
+const TAG_COLORS = {
+  tool: 'bg-[#e6b7ff] text-blue-800',
+  example: 'bg-[#992A70] text-white',
+};
+
+const CTAS = {
+  tool: { label: 'Try out this tool', event: 'Try out this tool click: ' },
+  example: {
+    label: 'Read about this example',
+    event: 'Read about this example click: ',
+  },
+};
+
+function trackEvent(name, properties) {
+  try {
+    window.sa_event?.(name, properties);
+  } catch {
+    // Analytics must never break the page
+  }
+}
+
+function ImageLink({ isGated, href, download, onOpen, children }) {
+  if (isGated) {
     return (
       <DownloadGate href={href} download={download} onOpen={onOpen}>
         {children}
@@ -21,7 +42,7 @@ function ImageLink({ isTool, href, download, onOpen, children }) {
   );
 }
 
-function ToolDetail({
+export default function ToolDetail({
   title,
   description,
   type,
@@ -32,71 +53,41 @@ function ToolDetail({
   coverImage,
   metadata,
 }) {
-  const typeTitle = typeof type === 'string' ? type : type?.title;
-  const formattedType = useMemo(
-    () =>
-      typeTitle
-        ? typeTitle.charAt(0).toUpperCase() + typeTitle.slice(1).toLowerCase()
-        : '',
-    [typeTitle],
-  );
+  const formattedType = type
+    ? type.charAt(0).toUpperCase() + type.slice(1)
+    : '';
+  const tagColorClass = TAG_COLORS[type] ?? 'bg-grey-600 text-grey-50';
+  const cta = link ? CTAS[type] : null;
+  // Use a generous source width to avoid blur on large screens and high-DPR devices
+  const imageUrl = coverImage?.asset
+    ? urlForImage(coverImage, { width: 1600 })
+    : null;
 
-  const tagColorClass = useMemo(
-    () =>
-      typeTitle === 'tool'
-        ? 'bg-[#e6b7ff] text-blue-800'
-        : typeTitle === 'example'
-          ? 'bg-[#992A70] text-white'
-          : 'bg-grey-600 text-grey-50',
-    [typeTitle],
-  );
-
-  const optimizedImageUrl = useMemo(() => {
-    if (!coverImage?.asset) return null;
-    // Use a generous source width to avoid blur on large screens and high-DPR devices
-    return urlForImage(coverImage, { width: 1600, quality: 85 });
-  }, [coverImage]);
-
-  function trackSimpleAnalyticsEvent(eventName, properties) {
-    if (typeof window === 'undefined') return;
-    try {
-      if (typeof window.sa_event === 'function') {
-        window.sa_event(eventName, properties);
-      } else if (typeof window.sa === 'function') {
-        window.sa('event', eventName, properties);
-      }
-    } catch (error) {
-      // Intentionally swallow errors from analytics so UX is unaffected
-    }
-  }
-
-  function handleCtaClick(eventName) {
-    const computedType = typeof type === 'string' ? type : type?.title;
-    trackSimpleAnalyticsEvent(eventName, {
+  const handleCtaClick = (eventName) =>
+    trackEvent(eventName, {
       title,
-      type: computedType,
-      format: format?.title || format,
-      test_status: test_status?.title || test_status,
+      type,
+      format: format.title,
+      test_status: test_status.title,
       link: link || null,
     });
-  }
 
   return (
     <div className={'grid grid-cols-1 gap-x-10 gap-y-0 lg:grid-cols-12'}>
       {/* Left: Image Card */}
       <div className="order-2 lg:order-1 lg:col-span-6">
         <div className={styles.imageCard}>
-          {optimizedImageUrl ? (
+          {imageUrl ? (
             <div className="relative h-48 w-full sm:h-80 md:h-[21rem]">
               <ImageLink
-                isTool={Boolean(link) && (type === 'tool' || type === 'example')}
+                isGated={Boolean(cta)}
                 href={link}
                 download={title}
                 onOpen={() => handleCtaClick('Tool detail image click')}
               >
                 <SanityImage
                   image={coverImage}
-                  src={optimizedImageUrl}
+                  src={imageUrl}
                   alt={coverImage?.alt || 'Tool cover image'}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -150,37 +141,25 @@ function ToolDetail({
 
       {/* Bottom: CTA */}
       <div className="order-3 flex justify-center lg:col-span-12">
-        {link && type === 'tool' ? (
+        {cta ? (
           <DownloadGate
             href={link}
             download={title}
             className={styles.ctaButton + ' font-galosText'}
-            onOpen={() => handleCtaClick('Try out this tool click: ' + title)}
+            onOpen={() => handleCtaClick(cta.event + title)}
           >
-            Try out this tool →
-          </DownloadGate>
-        ) : link && type === 'example' ? (
-          <DownloadGate
-            href={link}
-            download={title}
-            className={styles.ctaButton + ' font-galosText'}
-            onOpen={() =>
-              handleCtaClick('Read about this example click: ' + title)
-            }
-          >
-            Read about this example →
+            {cta.label} →
           </DownloadGate>
         ) : (
-          <button
+          <a
+            href={demandMailto(title)}
             className={styles.ctaButton + ' font-galosText'}
             onClick={() => handleCtaClick('Express demand click: ' + title)}
           >
             Express demand →
-          </button>
+          </a>
         )}
       </div>
     </div>
   );
 }
-
-export default ToolDetail;

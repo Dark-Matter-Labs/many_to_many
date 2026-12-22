@@ -31,9 +31,12 @@ export default function LearningFieldChoiceSection() {
                     context, values, and experimentation
                   </p>
 
-                  <button className="text-warm-grey text-regular hover:bg-dark-blue flex items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300">
-                    <Link href="#case-studies">Explore Cases →</Link>
-                  </button>
+                  <Link
+                    href="#case-studies"
+                    className="text-warm-grey text-regular hover:bg-dark-blue flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300"
+                  >
+                    Explore Cases →
+                  </Link>
                 </div>
               </div>
             </div>
@@ -48,7 +51,9 @@ export default function LearningFieldChoiceSection() {
             {/* Practitioner Insights Column */}
 
             <div className="relative flex flex-col items-center">
-              <h2 className="heading text-center text-blue-800">Top and Insights</h2>
+              <h2 className="heading text-center text-blue-800">
+                Top and Insights
+              </h2>
               <h3 className="heading-lg text-grey-600 mb-10">From the Field</h3>
               <div className="flex h-[511px] w-[511px] flex-col items-center rounded-full bg-[#FFE091] text-blue-800 shadow-[0_4px_10px_rgba(0,95,255,0.30)] transition-all duration-400 hover:bg-[#FFD659]">
                 <div className="flex flex-col items-center justify-around gap-5">
@@ -63,15 +68,18 @@ export default function LearningFieldChoiceSection() {
                   </div>
 
                   <p className="text-regular max-w-sm text-blue-800">
-                    Explore the top tips and other insights from practitioners working in real-world
-                    contexts of people tackling complex, entangled challenges -
-                    and disrupting norms in how we see value, ownership, power
-                    and risk
+                    Explore the top tips and other insights from practitioners
+                    working in real-world contexts of people tackling complex,
+                    entangled challenges - and disrupting norms in how we see
+                    value, ownership, power and risk
                   </p>
 
-                  <button className="text-regular hover:bg-dark-blue flex items-center gap-1 rounded-full bg-blue-800 px-8 py-3 text-white transition-all duration-300">
-                    <Link href="#top-tips">View Tips →</Link>
-                  </button>
+                  <Link
+                    href="#top-tips"
+                    className="text-regular hover:bg-dark-blue flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 text-white transition-all duration-300"
+                  >
+                    View Tips →
+                  </Link>
                 </div>
               </div>
             </div>

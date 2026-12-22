@@ -12,7 +12,15 @@ export const metadata = {
   title: 'Learnings from the Field',
 };
 
-const AudienceCard = ({ icon, title, children, imgW, imgH, link, buttonText="Read the Tips →" }) => (
+const AudienceCard = ({
+  icon,
+  title,
+  children,
+  imgW,
+  imgH,
+  link,
+  buttonText = 'Read the Tips →',
+}) => (
   <div className="tipBg grid max-w-xs grid-cols-1 place-content-stretch justify-items-center lg:max-w-xl">
     {/* Icon circle */}
     <div className="pt-10">
@@ -26,10 +34,11 @@ const AudienceCard = ({ icon, title, children, imgW, imgH, link, buttonText="Rea
       <p className="text-small text-grey-600">{children}</p>
     </div>
     <div className="">
-      <Link href={`/learnings-from-the-field/tips/${link}`}>
-        <button className="text-regular text-grey-50 hover:bg-dark-blue mt-4 mb-4 flex w-[263.065px] cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition sm:mt-0">
-          {buttonText}
-        </button>
+      <Link
+        href={`/learnings-from-the-field/tips/${link}`}
+        className="text-regular text-grey-50 hover:bg-dark-blue mt-4 mb-4 flex w-[263.065px] flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition sm:mt-0"
+      >
+        {buttonText}
       </Link>
     </div>
   </div>
@@ -286,12 +295,12 @@ export default async function LearningField() {
               </div>
               <div>
                 <p className="text-regular text-grey-600">
-                  These tips and insights are drawn from and rooted in real-world contexts
-                  where people are tackling complex, entangled challenges - and
-                  disrupting norms in how we see value, ownership, power and
-                  risk. They are from initiatives which are independent efforts
-                  that both predate and sit alongside the work of the
-                  Many-to-Many System.
+                  These tips and insights are drawn from and rooted in
+                  real-world contexts where people are tackling complex,
+                  entangled challenges - and disrupting norms in how we see
+                  value, ownership, power and risk. They are from initiatives
+                  which are independent efforts that both predate and sit
+                  alongside the work of the Many-to-Many System.
                 </p>
               </div>
 
@@ -302,18 +311,26 @@ export default async function LearningField() {
               </div>
               <div>
                 <p className="text-regular text-grey-600">
-                  We’re sharing these tips as a synthesis of some of the observations emerging from case studies we’ve developed. We also developed many insights within the context of our Learning Network, and these have been written up as insights. We’ve developed these in hope they can be used as inspiration by others. Please note, these are generalised, so might miss some of the nuance for specific contexts. We encourage you to read the full case studies if you’d like a more contextualised perspective.
+                  We’re sharing these tips as a synthesis of some of the
+                  observations emerging from case studies we’ve developed. We
+                  also developed many insights within the context of our
+                  Learning Network, and these have been written up as insights.
+                  We’ve developed these in hope they can be used as inspiration
+                  by others. Please note, these are generalised, so might miss
+                  some of the nuance for specific contexts. We encourage you to
+                  read the full case studies if you’d like a more contextualised
+                  perspective.
                 </p>
               </div>
             </div>
 
             <div className="py-[160px]">
               {/* Three audience cards */}
-              <div className="grid grid-cols-1 justify-items-center gap-4 md:grid-cols-2 lg:grid-cols-3 align-items-center">
+              <div className="align-items-center grid grid-cols-1 justify-items-center gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <AudienceCard
                   icon="/gov_prac.svg"
                   title="Top Tips for Complex Governance Practitioners and Process Stewards"
-                  link="/governance-practitioners"
+                  link="governance-practitioners"
                   imgH={72}
                   imgW={72}
                 >
@@ -329,7 +346,7 @@ export default async function LearningField() {
                 <AudienceCard
                   icon="/funder.svg"
                   title="Top Tips for Funders"
-                  link="/funder"
+                  link="funder"
                   imgH={72}
                   imgW={72}
                 >
@@ -342,7 +359,7 @@ export default async function LearningField() {
                 <AudienceCard
                   icon="/legal.svg"
                   title="Top Tips for Legal Professionals"
-                  link="/legal"
+                  link="legal"
                   imgH={72}
                   imgW={72}
                 >
@@ -359,11 +376,13 @@ export default async function LearningField() {
                   icon="/legal.svg"
                   title="Insights on Roles & Accountabilities"
                   buttonText="Read the Insights →"
-                  link="/insights"
+                  link="insights"
                   imgH={72}
                   imgW={72}
                 >
-                  You’re supporting a group of people to navigate a complex collaboration, and are interested in how to approach roles and accountability in this challenging context. 
+                  You’re supporting a group of people to navigate a complex
+                  collaboration, and are interested in how to approach roles and
+                  accountability in this challenging context.
                 </AudienceCard>
               </div>
             </div>

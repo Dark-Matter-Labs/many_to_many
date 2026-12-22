@@ -1,20 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion, useTransform, useSpring } from 'framer-motion';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import HoverInfo from './HoverInfo';
 import styles from './SideText.module.css';
 
 export default function SideText({ scrollYProgress }) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mql = window.matchMedia('(max-width: 640px)');
-    const update = () => setIsMobile(mql.matches);
-    update();
-    mql.addEventListener('change', update);
-    return () => mql.removeEventListener('change', update);
-  }, []);
+  const isMobile = useMediaQuery('(max-width: 640px)');
 
   // Helper to pick ranges based on viewport (mobile should not overlap)
   const ranges = isMobile
@@ -32,9 +24,6 @@ export default function SideText({ scrollYProgress }) {
         state4: [0.35, 0.45, 0.6, 0.7],
         state5: [0.85, 0.9],
       };
-  // State 1: Hollow circle only (no text)
-  const state1Opacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
-
   // State 2: First paragraph with highlighted "many" words
   const state2Opacity = useTransform(
     scrollYProgress,
@@ -68,8 +57,6 @@ export default function SideText({ scrollYProgress }) {
 
   return (
     <>
-      {/* State 1: Hollow circle only */}
-
       {/* State 2: First paragraph with highlighted "many" words */}
       <motion.div
         style={{ opacity: isMobile ? s2 : state2Opacity }}

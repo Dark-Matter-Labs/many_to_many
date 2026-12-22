@@ -17,7 +17,6 @@ export const Header = () => {
           preload="metadata"
           poster="/videoplace.webp"
           style={{ width: '100%', height: 'auto' }}
-          loading="lazy"
         >
           <source
             src="/output-mobile.webm"

@@ -2,41 +2,36 @@ import { revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { parseBody } from 'next-sanity/webhook';
 
-export const runtime = 'edge';
+// The NEXT_PUBLIC_ name is the old one: that prefix marks a value as safe to
+// ship to browsers, which a secret is not. Drop it once every environment has
+// SANITY_REVALIDATE_SECRET.
+const secret =
+  process.env.SANITY_REVALIDATE_SECRET ||
+  process.env.NEXT_PUBLIC_SANITY_REVALIDATE_SECRET;
 
 export async function POST(req) {
   try {
-    const { isValidSignature, body } = await parseBody(
-      req,
-      process.env.NEXT_PUBLIC_SANITY_REVALIDATE_SECRET,
-    );
+    // `true` waits for Sanity's CDN to catch up, so we don't re-cache old content.
+    const { isValidSignature, body } = await parseBody(req, secret, true);
 
     if (!isValidSignature) {
-      const message = 'Invalid signature';
-      return new Response(JSON.stringify({ message, isValidSignature, body }), {
-        status: 401,
-      });
+      return NextResponse.json(
+        { message: 'Invalid signature' },
+        { status: 401 },
+      );
     }
-
     if (!body?._type) {
-      return new Response(body, { status: 400 });
+      return NextResponse.json({ message: 'Missing _type' }, { status: 400 });
     }
 
-    // All `client.fetch` calls with `{next: {tags: [_type]}}` will be revalidated
+    // Revalidates every sanityFetch tagged with this document type.
     revalidateTag(body._type);
-    console.log(`Revalidated ${body._type}`);
-
-    return NextResponse.json({
-      status: 200,
-      revalidated: true,
-      now: Date.now(),
-      body,
-    });
-  } catch (err) {
-    console.error(err);
-    if (err instanceof Error) {
-      return new Response(err.message, { status: 500 });
-    }
-    return new Response('Error', { status: 500 });
+    return NextResponse.json({ revalidated: true, type: body._type });
+  } catch (error) {
+    console.error('revalidate: webhook failed', error);
+    return NextResponse.json(
+      { message: 'Revalidation failed' },
+      { status: 500 },
+    );
   }
 }

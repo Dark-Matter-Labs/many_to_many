@@ -391,10 +391,11 @@ export default function Insights() {
         {/* Navigation Buttons */}
         <section className="bg-white py-20">
           <div className="container-main flex justify-center gap-8">
-            <Link href="/learnings-from-the-field">
-              <button className="font-galosText cursor-pointer rounded-full bg-blue-800 px-8 py-4 text-white transition-colors hover:bg-blue-700">
-                ← Back to Learnings from the Field
-              </button>
+            <Link
+              href="/learnings-from-the-field"
+              className="font-galosText inline-block rounded-full bg-blue-800 px-8 py-4 text-white transition-colors hover:bg-blue-700"
+            >
+              ← Back to Learnings from the Field
             </Link>
           </div>
         </section>

@@ -1,7 +1,3 @@
-.filterBar {
-  margin-bottom: 2rem;
-  text-align: center;
-}
 .problemsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

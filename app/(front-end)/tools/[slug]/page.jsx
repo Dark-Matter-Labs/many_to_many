@@ -1,4 +1,6 @@
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
+import { detailMetadata } from '@/lib/site';
 import { sanityFetch } from '@/sanity/lib/client';
 import { urlForImage } from '@/sanity/lib/image';
 import { Navbar } from '@/components/Navbar';
@@ -11,7 +13,6 @@ export const revalidate = 3600;
 
 const tool_detail_query = `
   *[_type == "tool" && slug.current == $slug][0]{
-    _id,
     title,
     description,
     type,
@@ -23,7 +24,6 @@ const tool_detail_query = `
       format == "digital_tool" => "Digital Tool",
       null
     )},
-    readiness,
     "test_status": { "value": test_status, "title": select(
       test_status == "early_stage" => "Early Stage",
       test_status == "no" => "No",
@@ -32,16 +32,23 @@ const tool_detail_query = `
       null
     )},
     audience,
-    availability,
     link,
-    "metadata": coverImage.asset->metadata,
-    coverImage,
-    layers[]->{ _id, title, icon }
+    "metadata": coverImage.asset->metadata{ lqip },
+    coverImage
   }`;
 
 const tool_slugs_query = `
   *[_type == "tool" && defined(slug.current)]{ "slug": slug.current }
 `;
+
+// cache() lets generateMetadata and the page share one request.
+const getTool = cache((slug) =>
+  sanityFetch({
+    query: tool_detail_query,
+    qParams: { slug },
+    tags: ['tool'],
+  }),
+);
 
 export async function generateStaticParams() {
   const tools = await sanityFetch({ query: tool_slugs_query, tags: ['tool'] });
@@ -50,69 +57,24 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const tool = await sanityFetch({
-    query: `*[_type == "tool" && slug.current == $slug][0]{
-      title,
-      description,
-      coverImage
-    }`,
-    tags: ['tool'],
-    qParams: { slug },
-  });
+  const tool = await getTool(slug);
+  if (!tool) return { title: 'Tool Not Found' };
 
-  if (!tool) {
-    return {
-      title: 'Tool Not Found',
-    };
-  }
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.manytomany.systems';
-  const imageUrl = tool.coverImage
-    ? urlForImage(tool.coverImage, { width: 1200, height: 630 })
-    : `${siteUrl}/m2m_cover.png`;
-
-  return {
-    title: `${tool.title} | Tools & Examples`,
+  return detailMetadata({
+    title: tool.title,
+    section: 'Tools & Examples',
     description:
       tool.description ||
       `Explore ${tool.title} - a tool for Many-to-Many systems and complex collaborations.`,
-    alternates: {
-      canonical: `/tools/${slug}`,
-    },
-    openGraph: {
-      title: `${tool.title} | Many-to-Many System`,
-      description:
-        tool.description ||
-        `Explore ${tool.title} - a tool for Many-to-Many systems.`,
-      url: `/tools/${slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: tool.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${tool.title} | Many-to-Many System`,
-      description:
-        tool.description ||
-        `Explore ${tool.title} - a tool for Many-to-Many systems.`,
-      images: [imageUrl],
-    },
-  };
+    path: `/tools/${slug}`,
+    image:
+      urlForImage(tool.coverImage, { width: 1200, height: 630 }) || undefined,
+  });
 }
 
 export default async function SpecificToolPage({ params }) {
   const { slug } = await params;
-  const tool = await sanityFetch({
-    query: tool_detail_query,
-    tags: ['tool'],
-    qParams: { slug: slug },
-  });
+  const tool = await getTool(slug);
 
   if (!tool) {
     notFound();
