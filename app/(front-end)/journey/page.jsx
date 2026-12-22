@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { SectionTitle } from '@/components/SectionTitle';
 import styles from '@/components/JourneyHeroSection.module.css';
 
 export const metadata = {
