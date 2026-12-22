@@ -83,7 +83,7 @@ export default function GovernancePractitioners() {
                     building enough trust for hard conversations, and shape
                     context-specific structures rooted in those relationships.
                   </b>{' '}
-                  Where you've inherited problematic structures, focus on
+                  Where you&apos;ve inherited problematic structures, focus on
                   building relational capacity in the system before
                   interrogating and redesigning them. You might start with roles
                   and processes that are ‘good enough for now’; be prepared to
@@ -272,9 +272,9 @@ export default function GovernancePractitioners() {
                   Much of the work that sustains collaboration is hidden -
                   emotional labour, informal care, political negotiation, and
                   cultural weaving. This happens at multiple levels; a steward
-                  may work with a funder's trustees, CEO, directors and staff
-                  teams. Stewards play a vital role in surfacing, valuing and
-                  naming this invisible work so that it can be recognised,
+                  may work with a funder&apos;s trustees, CEO, directors and
+                  staff teams. Stewards play a vital role in surfacing, valuing
+                  and naming this invisible work so that it can be recognised,
                   shared and supported.
                 </p>
                 <ul className="text-regular text-grey-600 list-disc space-y-4 pl-8">

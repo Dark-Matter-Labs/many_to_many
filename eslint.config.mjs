@@ -11,6 +11,8 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   { ignores: ['.next/**', '.claude/**', '.claire/**', 'public/**'] },
+  // ESLint skips .jsx unless a config entry names it
+  { files: ['**/*.{js,jsx,mjs}'] },
   ...compat.extends('next/core-web-vitals'),
   {
     rules: {

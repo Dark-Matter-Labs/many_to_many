@@ -144,8 +144,8 @@ export default function GovernancePractitioners() {
                 </h2>
                 <blockquote className="text-regular text-orange-800 italic">
                   “It’s amazing what happens when you open the conversation
-                  about 'more than money' and what people with power and
-                  influence can enable and unlock.” Leah Black, RFF
+                  about &apos;more than money&apos; and what people with power
+                  and influence can enable and unlock.” Leah Black, RFF
                 </blockquote>
               </div>
               <div className="space-y-6">

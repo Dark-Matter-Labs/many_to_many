@@ -201,7 +201,7 @@ export default function LearnBasicsSection() {
         <div className="">
           {/* Scrollable Container */}
           <div className="flex gap-6 overflow-x-auto overflow-y-hidden pb-4">
-            {previewPages.map((page, index) => (
+            {previewPages.map((page) => (
               <div
                 key={page.id}
                 className="h-[348px] w-[549px] flex-none flex-shrink-0 rounded-2xl"

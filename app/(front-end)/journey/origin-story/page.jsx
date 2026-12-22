@@ -76,7 +76,8 @@ export default async function JourneyPage() {
                   broader work, to specifically focus on the governance,
                   organising, and legal architecture within complex
                   collaborations. The image below illustrates the full ecosystem
-                  explored, providing context for Many-to-Many's development.
+                  explored, providing context for Many-to-Many&apos;s
+                  development.
                 </p>
               </div>
             </div>

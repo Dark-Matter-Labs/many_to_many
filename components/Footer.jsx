@@ -41,7 +41,7 @@ function Footer() {
         document.body.style.overflow = originalOverflow;
       };
     }
-  }, [isAttributionOpen]);
+  }, [isAttributionOpen, closeAttribution]);
 
   return (
     <footer className="bg-blue-400 pt-8 pb-[40px]">
@@ -79,14 +79,15 @@ function Footer() {
                   <div>
                     <p className="text-small text-blue-800">
                       We are delighted you want to use and adapt our work! This
-                      is exactly why we've made it available under a Creative
-                      Commons license. When attributing, we'd appreciate it if
-                      you could:
+                      is exactly why we&apos;ve made it available under a
+                      Creative Commons license. When attributing, we&apos;d
+                      appreciate it if you could:
                     </p>
                     <ol className="text-small mt-4 ml-1 list-inside list-decimal space-y-2 text-blue-800">
                       <li>
-                        Name the work: e.g., "the Many-to-Many System" or "the
-                        Many-to-Many Field Guide" or “Experimenter’s Log”.
+                        Name the work: e.g., &quot;the Many-to-Many System&quot;
+                        or &quot;the Many-to-Many Field Guide&quot; or
+                        “Experimenter’s Log”.
                       </li>
                       <li>
                         Include a link: A hyperlink back to our website is the
@@ -107,9 +108,9 @@ function Footer() {
                       </li>
                     </ol>
                     <p className="text-small mt-4 text-blue-800">
-                      For example: 'This concept is adapted from the
+                      For example: &apos;This concept is adapted from the
                       Many-to-Many Field Guide
-                      [https://www.manytomany.systems/]'.
+                      [https://www.manytomany.systems/]&apos;.
                     </p>
                     <p className="text-small mt-4 text-blue-800">
                       Thank you for being part of this learning journey!
