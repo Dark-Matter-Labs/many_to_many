@@ -20,6 +20,11 @@ const OUT = join(ROOT, 'printouts', 'html');
 mkdirSync(OUT, { recursive: true });
 
 const SITE = 'manytomany.systems';
+// Same licence as the site footer (components/Footer.jsx)
+const LICENCE = {
+  text: 'Dark Matter Labs’ Beyond the Rules Lab · Creative Commons BY-NC 4.0',
+  url: 'https://creativecommons.org/licenses/by-nc/4.0/',
+};
 
 // ---------------------------------------------------------------------------
 // Brand tokens (from globals.css @theme)
@@ -178,7 +183,7 @@ function page({ eyebrow, title, subtitle, bandColor = C.yellow, bodyHtml, source
 <style>
   @page {
     size: A4 portrait;
-    margin: 18mm 17mm 16mm 17mm;
+    margin: 14mm 17mm 12mm 17mm;
   }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -276,6 +281,7 @@ function page({ eyebrow, title, subtitle, bandColor = C.yellow, bodyHtml, source
     margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
     font-size: 8pt; color: ${C.grey}; display: flex; justify-content: space-between;
   }
+  footer a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -290,7 +296,7 @@ function page({ eyebrow, title, subtitle, bandColor = C.yellow, bodyHtml, source
   </div>
   ${bodyHtml}
   <footer>
-    <span>${esc(SITE)}</span>
+    <a href="${LICENCE.url}">${esc(LICENCE.text)}</a>
     <span>${sourceUrl ? esc(sourceUrl) : ''}</span>
   </footer>
 </body>
@@ -488,7 +494,7 @@ const TIPS = [
             bullets: [
               'Accept that roles will change. Integrate a “good enough patchwork” of structures that can evolve, e.g. a regular rhythm to review and update roles (monthly or quarterly) to avoid constant churn.',
               'Embed development, handover and onboarding pathways from the start. Support people to grow in roles and hand them over when needed.',
-              'Use regular retrospectives, critique and feedback sessions to support each other’s work, surface tensions and re-align (e.g. 6-weekly “Power Up” sessions where everyone shares and gets feedback).',
+              'Use regular retrospectives, critique and feedback sessions to support each other’s work, surface tensions and re-align (e.g. the 6-weekly “Power Up” sessions in some Huddles, where everyone shares and gets feedback).',
             ],
           },
           {
