@@ -1,10 +1,13 @@
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { detailMetadata } from '@/lib/site';
 import { sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { portableTextComponents } from '@/sanity/lib/portable-text/pt-componets';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AlertsAndInsights from '@/components/AlertsAndInsights';
 import ToolCard from '@/components/ToolCard';
 import styles from './specific-problem.module.css';
 
@@ -28,14 +31,21 @@ const story_detail_query = `
     tools_into,
     alerts[]->{ _id, title, description },
     insights[]->{ _id, title, description },
-    tools[]->{ _id, title, description, type, slug, priority, availability },
-    "prev": *[_type=="story" && title < ^.title] | order(title desc)[0]{ "slug": slug.current },
-    "next": *[_type=="story" && title > ^.title] | order(title asc)[0]{ "slug": slug.current }
+    tools[]->{ _id, title, description, type, slug, priority, availability }
   }`;
 
 const story_slugs_query = `
   *[_type == "story" && defined(slug.current)]{ "slug": slug.current }
 `;
+
+// cache() lets generateMetadata and the page share one request.
+const getStory = cache((slug) =>
+  sanityFetch({
+    query: story_detail_query,
+    qParams: { slug },
+    tags: ['story', 'alert', 'insight', 'tool'],
+  }),
+);
 
 export async function generateStaticParams() {
   const stories = await sanityFetch({
@@ -47,71 +57,30 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const story = await sanityFetch({
-    query: `*[_type == "story" && slug.current == $slug][0]{
-      title,
-      description,
-      intro
-    }`,
-    tags: ['story'],
-    qParams: { slug },
+  const story = await getStory(slug);
+  if (!story) return { title: 'Challenge Not Found' };
+
+  return detailMetadata({
+    title: story.title,
+    section: 'Challenges',
+    description:
+      story.description ||
+      story.intro ||
+      `${story.title}: a challenge in Many-to-Many systems and complex collaborations.`,
+    path: `/challenges/${slug}`,
   });
-
-  if (!story) {
-    return {
-      title: 'Challenge Not Found',
-    };
-  }
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.manytomany.systems';
-  const description =
-    story.description ||
-    story.intro ||
-    `${story.title}: a challenge in Many-to-Many systems and complex collaborations.`;
-
-  return {
-    title: `${story.title} | Challenges`,
-    description,
-    alternates: {
-      canonical: `/challenges/${slug}`,
-    },
-    openGraph: {
-      title: `${story.title} | Many-to-Many System`,
-      description,
-      url: `/challenges/${slug}`,
-      images: [
-        {
-          url: `${siteUrl}/m2m_cover.png`,
-          width: 1200,
-          height: 630,
-          alt: story.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${story.title} | Many-to-Many System`,
-      description,
-      images: [`${siteUrl}/m2m_cover.png`],
-    },
-  };
 }
 
 export default async function SpecificProblemPage({ params }) {
   const { slug } = await params;
-  const story = await sanityFetch({
-    query: story_detail_query,
-    tags: ['story'],
-    qParams: { slug: slug },
-  });
+  const story = await getStory(slug);
 
   if (!story) {
     notFound();
   }
 
   // Sort tools by priority (lower numbers first), then by title
-  const sortedTools = (story.tools || []).sort((a, b) => {
+  const sortedTools = (story.tools || []).toSorted((a, b) => {
     const priorityA = a.priority ?? 9999;
     const priorityB = b.priority ?? 9999;
     if (priorityA !== priorityB) {
@@ -128,9 +97,9 @@ export default async function SpecificProblemPage({ params }) {
           <Link href="/challenges">← Challenges</Link>
         </div>
         <div className={styles.hero + ' h-[20vh] sm:h-[50vh]'}>
-          <h2 className="heading ml-8 max-w-xl text-blue-800 sm:ml-40">
+          <h1 className="heading ml-8 max-w-xl text-blue-800 sm:ml-40">
             {story.title}
-          </h2>
+          </h1>
         </div>
         <div
           className={
@@ -161,7 +130,7 @@ export default async function SpecificProblemPage({ params }) {
             </div>
             <section className="py-12">
               <div>
-                {(story.sections || []).map((section, index) => (
+                {(story.sections || []).map((section) => (
                   <div
                     key={section.title}
                     className="mx-auto my-16 grid grid-cols-1 gap-x-20 gap-y-4 sm:grid-cols-2"
@@ -174,16 +143,6 @@ export default async function SpecificProblemPage({ params }) {
                       )}
                     </div>
                     <div className="prose max-w-none">
-                      {index === 0 && story.image && (
-                        <div className="relative mx-auto mb-10 h-[260px] w-[420px]">
-                          <Image
-                            src={urlForImage(data.image)}
-                            alt={story.title}
-                            fill
-                            style={{ objectFit: 'contain' }}
-                          />
-                        </div>
-                      )}
                       <PortableText
                         value={section.body}
                         components={portableTextComponents}
@@ -211,7 +170,7 @@ export default async function SpecificProblemPage({ params }) {
             </div>
 
             <div className={styles.toolsGrid}>
-              {sortedTools?.length > 0 ? (
+              {sortedTools.length > 0 ? (
                 sortedTools.map((tool) => <ToolCard key={tool._id} {...tool} />)
               ) : (
                 <p className="text-small text-grey-600">
@@ -222,113 +181,7 @@ export default async function SpecificProblemPage({ params }) {
           </section>
         </div>
         <div className="grid-bg py-[160px]">
-          <section
-            className={'container-main grid grid-cols-1 gap-8 sm:grid-cols-2'}
-          >
-            <div>
-              <h3 className="heading-md text-blue-800">Alerts</h3>
-              <p className="text-small text-grey-600 mb-8">
-                Alerts are the critical 'watch-outs', the common challenges,
-                tensions, complexities, and areas where we learned special
-                attention is required.
-              </p>
-              <div>
-                {story.alerts && story.alerts.length > 0 ? (
-                  story.alerts.map((alert) => (
-                    <details
-                      key={alert._id}
-                      className={styles.collapsible + ' mb-4'}
-                    >
-                      <summary
-                        className={
-                          styles.collapsibleSummary + ' ' + styles.alertSummary
-                        }
-                        aria-controls={`alert-content-${alert._id}`}
-                      >
-                        <span className="text-regular text-blue-800">
-                          {alert.title}
-                        </span>
-                        <span
-                          className={styles.chevron}
-                          aria-hidden="true"
-                        ></span>
-                      </summary>
-                      <div
-                        id={`alert-content-${alert._id}`}
-                        className={
-                          styles.collapsibleContent + ' ' + styles.alertSummary
-                        }
-                      >
-                        <div className="text-small text-grey-600">
-                          <PortableText
-                            value={alert.description}
-                            components={portableTextComponents}
-                          />
-                        </div>
-                      </div>
-                    </details>
-                  ))
-                ) : (
-                  <p className="text-small text-grey-600">
-                    No alerts available.
-                  </p>
-                )}
-              </div>
-            </div>
-            <div>
-              <h3 className="heading-md text-blue-800">Insights</h3>
-              <p className="text-small text-grey-600 mb-8">
-                Insights are the key discoveries that emerged from our work and
-                point to promising pathways and core principles.
-              </p>
-              <div>
-                {story.insights && story.insights.length > 0 ? (
-                  story.insights.map((insight) => (
-                    <details
-                      key={insight._id}
-                      className={styles.collapsible + ' mb-4'}
-                    >
-                      <summary
-                        className={
-                          styles.collapsibleSummary +
-                          ' ' +
-                          styles.insightSummary
-                        }
-                        aria-controls={`insight-content-${insight._id}`}
-                      >
-                        <span className="text-regular text-blue-800">
-                          {insight.title}
-                        </span>
-                        <span
-                          className={styles.chevron}
-                          aria-hidden="true"
-                        ></span>
-                      </summary>
-                      <div
-                        id={`insight-content-${insight._id}`}
-                        className={
-                          styles.collapsibleContent +
-                          ' ' +
-                          styles.insightSummary
-                        }
-                      >
-                        <div className="text-small text-grey-600">
-                          <PortableText
-                            value={insight.description}
-                            components={portableTextComponents}
-                          />
-                        </div>
-                      </div>
-                    </details>
-                  ))
-                ) : (
-                  <p className="text-small text-grey-600">
-                    No insights available.
-                  </p>
-                )}
-              </div>
-            </div>
-          </section>
+          <AlertsAndInsights alerts={story.alerts} insights={story.insights} />
         </div>
       </main>
       <Footer />

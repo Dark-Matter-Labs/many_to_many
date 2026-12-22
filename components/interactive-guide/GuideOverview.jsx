@@ -3,14 +3,23 @@ import Link from 'next/link';
 import styles from './InteractiveGuide.module.css';
 import { urlForImage } from '@/sanity/lib/image';
 
-export default function GuideOverview({
-  data,
-  onSelect,
-  allLayers,
-  activeIndex,
-  onClose,
-  onNavClick,
-}) {
+// The System Blockers layer gets its own banner instead of a tile.
+const isSystemBlockers = (layer) => /system blockers/i.test(layer.title || '');
+
+// How many blocker icons the banner shows grows with the screen.
+const BLOCKER_ICON_CLASSES = [
+  '',
+  '',
+  'hidden sm:block',
+  'hidden sm:block',
+  'hidden lg:block',
+  'hidden lg:block',
+  'hidden lg:block',
+];
+
+export default function GuideOverview({ layers, onSelect }) {
+  const blockersIndex = layers.findIndex(isSystemBlockers);
+
   return (
     <>
       <div
@@ -20,32 +29,12 @@ export default function GuideOverview({
         }
       >
         <h1 className="heading-lg text-blue-800">Interactive Overview </h1>
-        {/* <nav className={styles.bottomNav}>
-          {allLayers.map((navItem, index) => 
-          (
-            <a
-              key={navItem.title}
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavClick(index);
-              }}
-              className={index === activeIndex ? styles.active : ''}
-            >
-              {navItem.title}
-            </a>
-          ))}
-        </nav> */}
-        {/* Back button */}
-        <button
-          className={
-            'text-small hover:bg-dark-blue rounded-full bg-blue-800 px-4 py-2 text-white ' +
-            styles.backBtn
-          }
-          aria-label="Back to overview"
+        <Link
+          href="/discover-the-system"
+          className="text-small hover:bg-dark-blue rounded-full bg-blue-800 px-4 py-2 text-white"
         >
-          <Link href="/discover-the-system">← Exit</Link>
-        </button>
+          ← Exit
+        </Link>
       </div>
 
       <div className={''}>
@@ -60,14 +49,14 @@ export default function GuideOverview({
               <br />
               Should you wish to delve deeper into the detail of the
               Many-to-Many System, please explore the{' '}
-              <Link
+              <a
                 href="/M2M_System_Field_Guide.pdf"
                 target="_blank"
                 className="text-blue-800"
                 rel="noopener noreferrer"
               >
                 Field Guide.
-              </Link>
+              </a>
             </p>
           </div>
         </div>
@@ -76,91 +65,49 @@ export default function GuideOverview({
             Click on one of the layers to open up.
           </p>
           <div className={styles.selectionBar}>
-            {data.map((item, index) => {
-              if (index === 5) return null;
-              else
-                return (
-                  <button
-                    key={item._id}
-                    className={'opacity-80 ' + styles.selectionItem}
-                    onClick={() => onSelect(index)}
-                  >
-                    <Image
-                      src={urlForImage(item?.icon)}
-                      width={366}
-                      height={494}
-                      alt="layer icon"
-                    ></Image>
-                    <span className={styles.itemTitle}>{item.title}</span>
-                    <span className={styles.itemSubtitle}>{item.subtitle}</span>
-                  </button>
-                );
-            })}
+            {layers.map((item, index) =>
+              index === blockersIndex ? null : (
+                <button
+                  key={item._id}
+                  className={'opacity-80 ' + styles.selectionItem}
+                  onClick={() => onSelect(index)}
+                >
+                  <Image
+                    src={urlForImage(item?.icon)}
+                    width={366}
+                    height={494}
+                    alt="layer icon"
+                  ></Image>
+                  <span className={styles.itemTitle}>{item.title}</span>
+                  <span className={styles.itemSubtitle}>{item.subtitle}</span>
+                </button>
+              ),
+            )}
           </div>
 
-          <div className="shadow-0_0_6px_0_rgba(0,0,0,0.25)] mx-4 my-20 rounded-[3.16px] bg-orange-50 px-10 py-10">
-            <div
-              className={
-                'flex cursor-pointer items-center justify-around gap-6 opacity-60 hover:opacity-100'
-              }
-              onClick={() => onSelect(5)}
-            >
-              <div
-                className={
-                  'font-galosText text-[15.82px] font-medium text-black'
-                }
+          {blockersIndex !== -1 && (
+            <div className="mx-4 my-20 rounded-[3.16px] bg-orange-50 px-10 py-10">
+              <button
+                type="button"
+                className="flex w-full cursor-pointer items-center justify-around gap-6 opacity-60 hover:opacity-100"
+                onClick={() => onSelect(blockersIndex)}
               >
-                System Blockers
-              </div>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-                className="hidden sm:block"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-                className="hidden sm:block"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-                className="hidden lg:block"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-                className="hidden lg:block"
-              ></Image>
-              <Image
-                src="/system-blocker.svg"
-                width={100.56}
-                height={74.9}
-                alt="blocker icon"
-                className="hidden lg:block"
-              ></Image>
+                <span className="font-galosText text-[15.82px] font-medium text-black">
+                  System Blockers
+                </span>
+                {BLOCKER_ICON_CLASSES.map((className, i) => (
+                  <Image
+                    key={i}
+                    src="/system-blocker.svg"
+                    width={100.56}
+                    height={74.9}
+                    alt=""
+                    className={className}
+                  />
+                ))}
+              </button>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </>

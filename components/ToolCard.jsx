@@ -1,11 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { memo } from 'react';
+import { demandMailto } from '@/lib/site';
 import styles from './ToolCard.module.css';
 
-function ToolCard({ title, type, description, slug, availability }) {
+export default function ToolCard({
+  title,
+  type,
+  description,
+  slug,
+  availability,
+}) {
   const slugPath = typeof slug === 'string' ? slug : slug?.current;
-  const isInactive = availability === 'now' ? false : true;
+  const isInactive = availability !== 'now';
   const isTool =
     typeof type === 'string' ? type === 'tool' : type?.title === 'Tool';
   const isExample =
@@ -53,19 +59,14 @@ function ToolCard({ title, type, description, slug, availability }) {
       </h3>
       <p className="text-small text-grey-600 pt-4 pb-8">{description}</p>
       {isInactive ? (
-        <button
-          type="button"
+        <a
+          href={demandMailto(title)}
           className={
-            styles.cardButton +
-            ' bg-grey-600 text-grey-50 font-galosText cursor-pointer'
+            styles.cardButton + ' bg-grey-600 text-grey-50 font-galosText'
           }
         >
-          <a
-            href={`mailto:beyondtherules@darkmatterlabs.org?subject=Tool interest: %20${title}`}
-          >
-            Express demand →
-          </a>
-        </button>
+          Express demand →
+        </a>
       ) : (
         <Link
           href={'/tools/' + slugPath}
@@ -80,5 +81,3 @@ function ToolCard({ title, type, description, slug, availability }) {
     </div>
   );
 }
-
-export default memo(ToolCard);

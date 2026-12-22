@@ -116,7 +116,12 @@ yarn install
 
 3. Set up environment variables:
 ```bash
-# Create a .env.local file with required Sanity credentials
+# Create a .env.local file with:
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=
+# Server only
+SANITY_REVALIDATE_SECRET=   # signs the /api/revalidate webhook
+SANITY_API_WRITE_TOKEN=     # saves System Blockers submissions
 ```
 
 4. Run the development server:
@@ -132,6 +137,7 @@ yarn dev
 many_to_many/
 ├── app/              # Next.js app directory (routes and pages)
 ├── components/       # React components
+├── lib/             # Shared helpers (site URL, metadata, hooks)
 ├── public/          # Static assets (images, videos)
 ├── sanity/          # Sanity CMS schema and configuration
 ├── .gitignore

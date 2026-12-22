@@ -4,8 +4,7 @@ import Footer from '@/components/Footer';
 import styles from '@/components/TipsHeroSection.module.css';
 
 export const metadata = {
-  title:
-    'Top Tips for Complex Governance Practitioners and Process Stewards',
+  title: 'Top Tips for Complex Governance Practitioners and Process Stewards',
 };
 
 export default function GovernancePractitioners() {
@@ -322,10 +321,11 @@ export default function GovernancePractitioners() {
         {/* Navigation Buttons */}
         <section className="bg-white py-20">
           <div className="container-main flex justify-center gap-8">
-            <Link href="/learnings-from-the-field/tips/funder">
-              <button className="font-galosText cursor-pointer rounded-full bg-blue-800 px-8 py-4 text-white transition-colors hover:bg-blue-700">
-                Next →
-              </button>
+            <Link
+              href="/learnings-from-the-field/tips/funder"
+              className="font-galosText inline-block rounded-full bg-blue-800 px-8 py-4 text-white transition-colors hover:bg-blue-700"
+            >
+              Next →
             </Link>
           </div>
         </section>

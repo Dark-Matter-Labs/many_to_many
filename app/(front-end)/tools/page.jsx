@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LearnHero from '@/components/LearnHero';
-import ToolsBrowser from '@/components/ToolsBrowser';
+import ToolGrid from '@/components/ToolGrid';
 import { sanityFetch } from '@/sanity/lib/client';
 import styles from './learn.module.css';
 
@@ -17,10 +17,7 @@ const toolsQuery = `
   title,
   description,
   availability,
-  readiness,
-  test_status,
   coverImage,
-  priority,
   "type": { "value": type, "title": select(
     type == "tool" => "Tool",
     type == "case_study" => "Case Study",
@@ -29,8 +26,6 @@ const toolsQuery = `
   )},
   "slug": slug.current
 }`;
-
-// No build-time param generation required for this index page
 
 export default async function LearnByYourselfPage() {
   const tools = await sanityFetch({
@@ -62,9 +57,13 @@ export default async function LearnByYourselfPage() {
 
         {/* --- PRACTICAL TOOLS SECTION --- */}
         <section className={`grid-bg`}>
-          <ToolsBrowser
-            tools={tools}
-            className={styles.mainContent + ' container-main'}
+          <ToolGrid
+            category="Now"
+            tools={tools.filter((tool) => tool.availability === 'now')}
+          />
+          <ToolGrid
+            category="Demand Led"
+            tools={tools.filter((tool) => tool.availability === 'demand_led')}
           />
         </section>
 

@@ -28,7 +28,7 @@ const layers_query = `
 export default async function SystemGuidePage() {
   const layers = await sanityFetch({
     query: layers_query,
-    tags: ['layer'],
+    tags: ['layer', 'insight', 'alert'],
   });
   return (
     <div>

@@ -9,31 +9,6 @@
   max-width: 600px;
 }
 
-.mainContent {
-  padding: 2rem 2rem;
-}
-
-.sectionHeader {
-  max-width: 1200px;
-  margin: 0 auto 2rem auto;
-}
-
-.sectionHeader h2 {
-  font-size: 2rem;
-  color: #0052ff;
-}
-
-.sectionHeader p {
-  color: #555;
-  max-width: 700px;
-}
-
-.filterLink {
-  color: #0052ff;
-  font-weight: 500;
-  text-decoration: none;
-}
-
 .divider {
   height: 4rem;
   background-color: #fff;

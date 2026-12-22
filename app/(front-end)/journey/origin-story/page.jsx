@@ -82,7 +82,7 @@ export default async function JourneyPage() {
             </div>
 
             <div className="mx-auto mt-[160px] flex max-w-[1200px] flex-col items-center justify-center gap-5 rounded-[70px] bg-[#E4FFB4] px-10 py-20">
-              <Link
+              <a
                 href="/M2M_World.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -94,16 +94,15 @@ export default async function JourneyPage() {
                   height={379}
                   className="mx-auto"
                 />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/M2M_World.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="text-regular inline-block rounded-full bg-[#005FFF] px-6 py-2 text-white"
               >
-                <button className="text-regular cursor-pointer rounded-full bg-[#005FFF] px-6 py-2 text-white">
-                  Download and view PDF →
-                </button>
-              </Link>
+                Download and view PDF →
+              </a>
             </div>
           </div>
         </section>

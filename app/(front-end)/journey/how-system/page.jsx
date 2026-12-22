@@ -12,8 +12,7 @@ const tests_query = `
     slug,
     title,
     description,
-    testNumber,
-    linkedTools[]->{ _id, title, description, type, slug }
+    testNumber
   }`;
 
 const TestCard = ({ test }) => (
@@ -37,10 +36,11 @@ const TestCard = ({ test }) => (
         </h3>
         <p className="text-regular text-grey-600">{test.description}</p>
       </div>
-      <Link href={`/journey/test/${test.slug.current}`}>
-        <button className="text-regular text-grey-50 hover:bg-dark-blue flex w-[263.065px] cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-          Read details →
-        </button>
+      <Link
+        href={`/journey/test/${test.slug.current}`}
+        className="text-regular text-grey-50 hover:bg-dark-blue flex w-[263.065px] flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+      >
+        Read details →
       </Link>
     </div>
   </div>
@@ -110,17 +110,24 @@ export default async function JourneyPage() {
                 the proof of possibility:
               </p>
               <div className="flex flex-wrap items-center justify-center gap-6">
-                <button className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-                  <Link href="#what">What we learned ↓</Link>
-                </button>
-                <button className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-                  <Link href="#pop">Proof of Possibility ↓</Link>
-                </button>
-                <button className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-                  <Link href="#reflections">
-                    Reflections from the Network ↓
-                  </Link>
-                </button>
+                <Link
+                  href="#what"
+                  className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+                >
+                  What we learned ↓
+                </Link>
+                <Link
+                  href="#pop"
+                  className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+                >
+                  Proof of Possibility ↓
+                </Link>
+                <Link
+                  href="#reflections"
+                  className="text-regular text-grey-50 hover:bg-dark-blue mt-6 flex w-[263.065px] flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+                >
+                  Reflections from the Network ↓
+                </Link>
               </div>
             </div>
           </div>
@@ -163,11 +170,10 @@ export default async function JourneyPage() {
                     >
                       “system blockers”
                     </Link>{' '}
-                    in the wider
-                    environment. The condition of this wider environment and the
-                    conditions within the collaborators largely determine if
-                    conditions for deeply coding are ‘ripe’ or ‘unripe’ to try
-                    and how far.
+                    in the wider environment. The condition of this wider
+                    environment and the conditions within the collaborators
+                    largely determine if conditions for deeply coding are ‘ripe’
+                    or ‘unripe’ to try and how far.
                   </li>
                 </ul>
               </div>
@@ -375,10 +381,11 @@ export default async function JourneyPage() {
                   <p className="text-regular text-grey-600 mb-6 line-clamp-3">
                     {reflection.excerpt}
                   </p>
-                  <Link href={`/journey/reflections/${reflection.slug}`}>
-                    <button className="text-regular text-grey-50 hover:bg-dark-blue flex w-full cursor-pointer flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] transition">
-                      Read story →
-                    </button>
+                  <Link
+                    href={`/journey/reflections/${reflection.slug}`}
+                    className="text-regular text-grey-50 hover:bg-dark-blue flex w-full flex-row items-center justify-center rounded-[20px] bg-blue-800 p-[10px] text-center transition"
+                  >
+                    Read story →
                   </Link>
                 </div>
               ))}

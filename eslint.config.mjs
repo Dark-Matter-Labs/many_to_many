@@ -9,6 +9,17 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [...compat.extends('next/core-web-vitals')];
+const eslintConfig = [
+  { ignores: ['.next/**', '.claude/**', '.claire/**', 'public/**'] },
+  ...compat.extends('next/core-web-vitals'),
+  {
+    rules: {
+      'no-undef': 'error',
+      'react/jsx-no-undef': 'error',
+      'react/jsx-uses-vars': 'error',
+      'no-unused-vars': 'warn',
+    },
+  },
+];
 
 export default eslintConfig;

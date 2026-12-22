@@ -3,13 +3,13 @@
   display: flex;
   align-items: center;
   justify-content: left;
-  background: url('/journey-bg.svg') no-repeat;
+  background: url('/journey-bg.webp') no-repeat;
   background-size: cover;
 }
 
 @media (max-width: 800px) {
   .hero {
-    background: url('/journey-bg-mob.svg') no-repeat;
+    background: url('/journey-bg-mob.webp') no-repeat;
     background-size: cover;
   }
 }
@@ -19,13 +19,13 @@
   display: flex;
   align-items: center;
   justify-content: left;
-  background: url('/journey-origin.svg') no-repeat;
+  background: url('/journey-origin.webp') no-repeat;
   background-size: cover;
 }
 
 @media (max-width: 800px) {
   .heroOrigin {
-    background: url('/journey-origin-mob.svg') no-repeat;
+    background: url('/journey-origin-mob.webp') no-repeat;
     background-size: cover;
   }
 }
@@ -35,13 +35,13 @@
   display: flex;
   align-items: center;
   justify-content: left;
-  background: url('/journey-how.svg') no-repeat;
+  background: url('/journey-how.webp') no-repeat;
   background-size: cover;
 }
 
 @media (max-width: 800px) {
   .heroHow {
-    background: url('/journey-how-mob.svg') no-repeat;
+    background: url('/journey-how-mob.webp') no-repeat;
     background-size: cover;
   }
 }
@@ -51,13 +51,13 @@
   display: flex;
   align-items: center;
   justify-content: left;
-  background: url('/journey-learn.svg') no-repeat;
+  background: url('/journey-learn.webp') no-repeat;
   background-size: cover;
 }
 
 @media (max-width: 800px) {
   .heroLearn {
-    background: url('/journey-learn-mob.svg') no-repeat;
+    background: url('/journey-learn-mob.webp') no-repeat;
     background-size: cover;
   }
 }

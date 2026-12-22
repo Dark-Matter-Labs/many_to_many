@@ -1,8 +1,10 @@
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { detailMetadata } from '@/lib/site';
 import { sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { urlForImage } from '@/sanity/lib/image';
@@ -25,6 +27,15 @@ const caseStudySlugsQuery = `
   *[_type == "case_study" && defined(slug.current)]{ "slug": slug.current }
 `;
 
+// cache() lets generateMetadata and the page share one request.
+const getCaseStudy = cache((slug) =>
+  sanityFetch({
+    query: caseStudyQuery,
+    qParams: { slug },
+    tags: ['case_study'],
+  }),
+);
+
 export async function generateStaticParams() {
   const slugs = await sanityFetch({
     query: caseStudySlugsQuery,
@@ -35,70 +46,24 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const caseStudy = await sanityFetch({
-    query: `*[_type == "case_study" && slug.current == $slug][0]{
-      title,
-      context,
-      image
-    }`,
-    tags: ['case_study'],
-    qParams: { slug },
+  const caseStudy = await getCaseStudy(slug);
+  if (!caseStudy) return { title: 'Case Study Not Found' };
+
+  return detailMetadata({
+    title: caseStudy.title,
+    section: 'Learnings from the Field',
+    description:
+      caseStudy.context?.[0]?.children?.[0]?.text ||
+      `Learn from ${caseStudy.title} - a case study in Many-to-Many systems and complex collaborations.`,
+    path: `/learnings-from-the-field/${slug}`,
+    image:
+      urlForImage(caseStudy.image, { width: 1200, height: 630 }) || undefined,
   });
-
-  if (!caseStudy) {
-    return {
-      title: 'Case Study Not Found',
-    };
-  }
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.manytomany.systems';
-  const imageUrl = caseStudy.image
-    ? urlForImage(caseStudy.image, { width: 1200, height: 630 })
-    : `${siteUrl}/m2m_cover.png`;
-
-  // Extract description from context (first block of text)
-  const description =
-    (caseStudy.context &&
-      typeof caseStudy.context === 'object' &&
-      caseStudy.context[0]?.children?.[0]?.text) ||
-    `Learn from ${caseStudy.title} - a case study in Many-to-Many systems and complex collaborations.`;
-
-  return {
-    title: `${caseStudy.title} | Learnings from the Field`,
-    description,
-    alternates: {
-      canonical: `/learnings-from-the-field/${slug}`,
-    },
-    openGraph: {
-      title: `${caseStudy.title} | Many-to-Many System`,
-      description,
-      url: `/learnings-from-the-field/${slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: caseStudy.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${caseStudy.title} | Many-to-Many System`,
-      description,
-      images: [imageUrl],
-    },
-  };
 }
 
 export default async function CaseStudyDetailPage({ params }) {
   const { slug } = await params;
-  const data = await sanityFetch({
-    query: caseStudyQuery,
-    qParams: { slug },
-    tags: ['case_study'],
-  });
+  const data = await getCaseStudy(slug);
 
   if (!data) return notFound();
 
@@ -158,6 +123,7 @@ export default async function CaseStudyDetailPage({ params }) {
                         src={urlForImage(data.image)}
                         alt={data.title}
                         fill
+                        sizes="420px"
                         style={{ objectFit: 'contain' }}
                       />
                     </div>
