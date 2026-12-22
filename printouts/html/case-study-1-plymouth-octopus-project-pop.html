@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Plymouth Octopus Project (POP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #F3FBFA;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#F3FBFA">
+    <p class="eyebrow">Case Study 1 · Complex Collaboration in Practice</p>
+    <h1>Plymouth Octopus Project (POP)</h1>
+    
+  </div>
+  <div class="context"><p>Plymouth Octopus (POP) is an organisation that supports grassroots community action while also acting as a systems convenor at the city level. Their recent initiative, Belong in Plymouth, set out to create more connected, caring communities in a city that experiences deep inequalities. POP has long been embedded in the fabric of local civil society, supporting organisations with close, often personal ties to the challenges they are addressing. At the same time, they are known for stepping into systems-level roles, collaborating with public institutions and city-wide partnerships.</p>
+<p>With this initiative, POP wanted to explore what it would look like to distribute responsibility, decision-making and funding in a way that was more relational, trust-based and collaborative. The Belong in Plymouth initiative, funded by the National Lottery Community Fund and the King’s Fund, emerged as a live experiment. Initially focused on collaboration between community action and the health and care sector, the initiative became about what happens when you put belonging, trust and relationship at the heart of funding and decision-making for systemic city-level challenges.</p></div>
+<h2>What’s being disrupted?</h2>
+<ul>
+<li>How research is done and where sensemaking sits, for example <a href="https://belonginplymouth.org.uk/projects/learning-by-listening">learning by listening</a> and collective sensemaking sessions.</li>
+<li>Whose voices are heard, for example through <a href="https://belonginplymouth.org.uk/projects/conversations">one-to-one conversations</a> and <a href="https://belonginplymouth.org.uk/journal/how-might-we-hmw-statements">‘how might we?’ statements</a>.</li>
+<li>How the role of community is understood, for example <a href="https://belonginplymouth.org.uk/projects/health-is-wealth">health is wealth</a>.</li>
+<li>How resources are allocated and made transparent, for example using platforms like <a href="https://belonginplymouth.org.uk/journal/open-collective-airtable-and-xero">Open Collective</a>.</li>
+<li>How decisions are made, i.e. as close to the site of action as possible.</li>
+<li>How learning is shared, i.e. an iteratively designed learning process and space for shared reflection across the community.</li>
+<li>The role of a contract: from rigid contracts that dictate relational dynamics, towards minimal, adaptive contracts that support relationships.</li>
+</ul>
+<p>Matt Bell, a team member and former CEO at POP, emphasised that this way of working gets tested most clearly when money is involved:</p>
+<p>“Many-to-Many is stress-tested when you have to manage lots of money.”</p>
+<p>They worked with a significant budget, which meant they had to create structures that were accountable without falling back into top-down control. That balancing act shaped the pace and design of the initiative.</p>
+<h2>What it looked like in practice</h2>
+<p>POP began with a small group of people, deliberately chosen for their grounding in lived experience and their connections in the community. Rather than traditional top-down delivery, POP enabled a constellation of small, self-directed groups to shape what mattered to them - so decision-making was decentralised.</p>
+<p>“Start small and manageable and then grow.”</p>
+<p>That early phase allowed them to build trust and explore what kind of system might work. From there, they gradually opened things out, adding more partners and responsibilities.</p>
+<p>The team tried to go in with a spirit of inquiry, not a fixed model. Their aim was to notice existing patterns and amplify them, rather than imposing a new structure. They spent time attending to the relational dynamics of the group, experimenting with what Matt called “signals” - small gestures and practices that helped set the tone and build trust.</p>
+<p>Contracts were used carefully, to protect the integrity of the relationships rather than dominate them.</p>
+<p>A key principle was to bring participation, decision-making and delivery as close together as possible. In practical terms, this meant funding decisions were made by people who were directly involved in the work, and they used <a href="https://opencollective.com/">Open Collective</a> as a tool to enable this. They also sought to create space for humour, values, and a willingness to take responsibility when things went wrong.</p>
+<p>For Matt Bell, this way of working is something you feel in your body. When you’re in a room where power is more evenly distributed and people are co-creating something together, it feels different. It shows up in how people treat each other, in how decisions get made, and in whether the people most affected by a problem are leading the response. He sees this play out both across networks and within small groups. “It’s not just the structure of a system - it’s how people show up. You can feel when it’s more fluid and equal.” He suggests that ‘Many-to-Many’ ways of working become a container for values and inquiry rather than certainty and control.</p>
+<h2>What changed along the way</h2>
+<p>POP’s understanding of what infrastructure was needed for this kind of work shifted. Rather than focusing on formal tools and structures, they came to see trust, rhythm, and shared values as the foundations of the system. The team also began to use different language to talk about power, moving away from technical terms and towards concepts like belonging, which resonated more in the community.</p>
+<p>As they worked at different levels - from neighbourhoods to city systems - the team started to stretch their thinking about what governance could look like operating at multiple scales, and what new kinds of infrastructure might be needed for mass collaboration. They drew inspiration from <a href="https://communityweaving.notion.site/">The Community Weaving Handbook</a>, <a href="https://networkweaver.com/">Network Weaver</a> and the work of <a href="https://darkmatterlabs.notion.site/Beyond-the-Rules-19e692bf98f54b44971ca34700e246fd">Beyond</a> and <a href="https://darkmatterlabs.notion.site/Contract-ing-Between-the-Rules-Employment-contracts-a6a967f1f78f4f3f9aef4c1ab6f8cc9a">Between the Rules</a>.</p>
+<h2>What was hard</h2>
+<p>The relational work that enabled the project was often invisible, and sometimes exhausting. As the initiative grew, the pressures of scale, deadlines and scrutiny increased. It was difficult to hold onto the depth of the relationships when external stakeholders expected speed or clarity, and financial resources meant people’s time was incredibly stretched.</p>
+<p>Matt also pointed to the emotional labour of doing this work well: holding harm, taking responsibility, staying grounded in values - and maintaining a keen sense of when you’re drifting from them. As Matt said, “we need to take responsibility when things go wrong. It’s part of the practice.” These qualities were essential to the work but not always recognised or supported by existing systems.</p>
+<h2>Insights and tips</h2>
+<ul>
+<li>Begin small. Build trust before expanding the group or committing to large-scale delivery.</li>
+<li>Enter with curiosity, not certainty. Look for what’s already happening and find ways to support it.</li>
+<li>Take care with contracts. Use them to protect what matters (i.e. relationships), not to control or over-specify.</li>
+<li>Keep participation, decision-making and delivery close together - so those doing the work can make decisions about what happens.</li>
+<li>Pay attention to tone, language, and subtle practices that shape the relational culture.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Matt sees Many-to-Many governance as essential for the kinds of complex challenges we now face. Whether it’s climate adaptation, social equity or neighbourhood renewal, he believes we need new infrastructures for mass collaboration - ones that can hold complexity without reverting to control.</p>
+<p>He also sees the relevance of this work at every level, from small informal groups to planetary-scale systems.</p>
+<p><em>“We need a different infrastructure when aiming for mass collaboration around the complex challenges we face.”</em></p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/learnings-from-the-field#case-studies</span>
+  </footer>
+</body>
+</html>

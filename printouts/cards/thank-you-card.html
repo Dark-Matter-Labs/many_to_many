@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Thank You Card — Many-to-Many Learning Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* A6 postcard, 105×148mm trim + 3mm bleed all round = 111×154mm page */
+  :root{
+    --blue:#005fff; --dark-blue:#054abf; --orange:#fa691a; --grey:#5a5a5a;
+    --bg:#ffffff;
+  }
+  @page { size: 111mm 154mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; font-family:'Golos Text', system-ui, -apple-system, sans-serif; color:var(--grey); }
+
+  .card{
+    position:relative;
+    width:111mm; height:154mm;
+    background:var(--bg);
+    page-break-after:always;
+    overflow:hidden;
+    /* content kept inside a 12mm-from-trim safe zone: 3mm bleed + 9mm = 12mm padding */
+    padding:15mm 13mm 12mm;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .card:last-child{ page-break-after:auto; }
+
+  .eyebrow{
+    font-size:7pt; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--dark-blue); font-weight:600; margin:0; white-space:nowrap;
+  }
+  .thanks{
+    font-size:39pt; line-height:1.02; color:var(--blue); font-weight:600;
+    margin:7mm 0 0 0; letter-spacing:-.01em;
+  }
+  .sub{
+    font-size:10.5pt; line-height:1.45; color:var(--grey);
+    margin:4mm 0 0 0; max-width:78mm;
+  }
+  .diagram{
+    margin-top:auto; margin-bottom:auto;
+    width:80mm; height:auto; display:block;
+  }
+  .wordmark{
+    font-size:9pt; color:var(--blue); font-weight:600; margin:0;
+  }
+  .wordmark b{ color:var(--orange); font-weight:600; }
+  .sig{ font-size:8pt; color:var(--grey); margin:2mm 0 0 0; }
+
+  /* Back side — kept clean for a hand-written note */
+  .back{ background:#ffffff; justify-content:flex-end; }
+  .back .note-rule{
+    position:absolute; left:13mm; right:13mm; top:34mm;
+    text-align:center; color:#c9c9c9; font-size:9pt; letter-spacing:.04em;
+  }
+  .back .wordmark{ color:var(--blue); }
+  .back .sig{ color:#9a9a9a; }
+</style>
+</head>
+<body>
+  <!-- FRONT -->
+  <section class="card front">
+    <p class="eyebrow">Many<b style="color:var(--orange)">-to-</b>Many Learning Network · 2023–2026</p>
+    <h1 class="thanks">Thank&nbsp;you</h1>
+    <p class="sub">For three years of grappling with the hard, beautiful, many-to-many stuff — together.</p>
+    <img class="diagram" src="assets/deep-codes.png" alt="The three core and eight governance deep code shifts" />
+    <p class="wordmark">Many<b>-to-</b>Many System</p>
+  </section>
+
+  <!-- BACK (blank, for handwriting) -->
+  <section class="card back">
+    <p class="wordmark">Many<b>-to-</b>Many System</p>
+    <p class="sig">manytomany.systems</p>
+  </section>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>We need people who will push at the edges of complex and collaborative work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #FFF4D6;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#FFF4D6">
+    <p class="eyebrow">Reflections from the Network</p>
+    <h1>We need people who will push at the edges of complex and collaborative work</h1>
+    <p class="subtitle">A generative interview with Leah Black from Foundation Scotland and the Regenerative Futures Fund</p>
+  </div>
+  <figure class="portrait"><img src="../../public/leah-black-portrait.jpg" alt="Leah Black" /><figcaption>Photo: Lewis Houghton</figcaption></figure><div class="intro"><p>Leah Black is the Founder and Co-Head of the Regenerative Futures Fund in Edinburgh. Leah has been part of the Many-To-Many (M2M) learning network since its inception in 2023.</p>
+<p>This interview was conducted by Jack Becher from the Generative Journalism Alliance. It forms part of a collaborative inquiry with the Many-To-Many Learning Network as it comes to a close in June 2026, and begins to seed possibilities for what comes next.</p></div>
+<div class="qa">
+<p class="question">Jack: Welcome Leah. Could you start off by telling me, why is this work important to you?</p>
+<p>Leah: It’s important to me because I believe really strongly that to develop work based around equity, we need to think deeply about power.</p>
+<p>A lot of people don’t realise how much power they have. Often we think we’re powerless, or that other people have more power than us. A big part of this work that I’ve been doing over the last few years - both myself within the Regenerative Futures Fund and with the M2M network - has just been a massive learning journey about the power and influence that I have and how I can share that and bring other people on that journey as well.</p>
+<p>Even though people might be frustrated within their own organisations, we all have power that we can share. And if we join that power up into ecosystems and think about things that most people find really boring - like governance structures, contracts, risk and how money flows - and if we make sure that people who are not normally part of these conversations are part of these conversations, we can make the transformational change that we’re all looking for.</p>
+</div>
+<div class="qa">
+<p class="question">Thank you for setting out that context. I know you said it’s only been three years, but you’ve done a lot in that time! Which parts of this work had the most life for you, and why?</p>
+<p>A big part of what I’ve been focusing my time on is the resource side of this: how do we get resources to flow through systems? That’s probably where I feel the most life within this for me.</p>
+<p>Coming out of the work that I’ve been doing in Edinburgh, and coming into spaces with colleagues who are wrestling with different challenges and realising that we’re wrestling with some of the same things, has been helping me put language to the things I was struggling with.</p>
+<p>The conversations that we were having were not theoretical. For me, they were very real. We’ve been progressing a lot with the Regenerative Futures Fund, so I found that really helpful in terms of taking action and moving things forward.</p>
+</div>
+<div class="qa">
+<p class="question">I’m hearing something around the practicality of what you were doing and something around the depth that was lacking in other spaces you were in. Can you tell me more about some of the things you did differently in the M2M network that made a real difference?</p>
+<p>I’d never been in a space before where people who were a bit nerdy about this kind of thing were taking a really deep dive into it. In spaces I have been in previously, there just wasn’t the depth. A lot of people treat things like governance and contracting as something to tick off the list, the way we’ve always done it. But this was different. People were being really expansive about what this could look like. We did this really practical exercise of developing a prototype for the M2M contract that we used for working together.</p>
+</div>
+<div class="qa">
+<p class="question">What did your time together in the network make possible that wasn’t possible before?</p>
+<p>Really practically testing something out, in terms of the collaboration, contracting, money and the systems that we used.</p>
+<p>Sometimes when you’re part of a learning journey, it’s not very practical. I’m quite a doer, so I just want to get on and try things out and see how they work — and if they don’t work, we can adapt them. This group made that possible.</p>
+<p>And then having the headspace, taking myself out of my day-to-day, and being in these conversations, getting my mind blown a lot, and coming out and feeling like, “Oh my god, what just happened to me in that meeting?”</p>
+<p>We probably wouldn’t have moved as much forward thinking around working in an ecosystem had I not been part of this M2M work. We might have got there eventually, but I think we’ve grown something that’s quite unique.</p>
+</div>
+<div class="qa">
+<p class="question">It’s an interesting moment because it’s coming to an end, in a way. But it’s also the start of something new, as other people begin exploring this and continue to develop what you’ve done over the past three years. What wisdom would you like to share with those who come next, or what offerings would you leave behind to those who might come after?</p>
+<blockquote class="pull">Put what you’re learning into practice at the same time as you’re learning it.</blockquote>
+<p>For me, what’s been the most valuable, honestly, is that I am working on something quite complex and completely new and really innovative, but also really practical, because we’re moving forward with a pooled fund that is now sitting at over £9m. Being able to test some of the learning in practice is more fulfilling than just talking and thinking.</p>
+</div>
+<div class="qa">
+<p class="question">That feels really, really valuable. Can you tell me more about this? I’m curious to know what you want to experience next with the Regenerative Futures Fund: how do you see that unfolding?</p>
+<p>We are now at this really exciting stage where we’ve got our funders and we’ve got our residence panel, who are decision makers. This is a group that will be involved for 10 years, so they’re involved long term in accountability, learning, monitoring and evaluation, and all sorts of other things. Then we have our cohort organisations, so there’s going to be 11 initiatives that have been moved through this process. Between them will be an ecosystem agreement that we would ask everybody who is part of our ecosystem to sign up to.</p>
+<p>Our funders are deliberately called the Oversight and Enabling Board, because their role that they completely lean into is to enable change in Edinburgh, and that role will change and evolve over the next 10 years. We’re encouraging people to get their heads around the fact that this is not a hierarchy. This is an ecosystem: we’re all equal players and everyone has a role to play.</p>
+</div>
+<figure class="inline-img"><img src="../../public/leah-black-group.jpg" alt="Leah Black in conversation with members of the M2M learning network in Edinburgh" /><figcaption>Photo: Lewis Houghton</figcaption></figure>
+<div class="qa">
+<p class="question">Which of the insights that arose through the M2M journey are you carrying forward into this work?</p>
+<blockquote class="pull">That it’s okay if things feel really messy and unclear.</blockquote>
+<p>Sometimes there’s a worry that you should have the answers. That you should have a perfect document that communicates clearly what you’re doing. The dual experience of being part of the many-to-many work, and then being part of work that we’re doing in Edinburgh, is the challenge of sitting in that messiness and that complexity and doing that with other people. Supporting each other and knowing that it’s okay for things to be that messy and unclear, because we live in a world where people want you to make it into one page and put it into three snappy bullet points.</p>
+</div>
+<div class="qa">
+<p class="question">That seems like a very important insight for those who are carrying this work forward. On that, where are you seeing this work continuing or being seeded in new places?</p>
+<p>We get asked quite a lot to talk to people about the work we’re developing in Edinburgh, and quite often the questions are around the collaboration aspect of it, including in quite a practical way. There’s so much interest, because it’s about collaborating in really different ways to how we’ve seen collaboration in the past.</p>
+<p>There’s such a brilliant resource already from the M2M work that I point people towards. Even just last week, I had a conversation with somebody who had referenced the M2M work in this initial document that she put together. So people are watching and learning.</p>
+</div>
+<div class="qa">
+<p class="question">That’s amazing to hear! One more question for you, Leah: What is the best thing that could happen?</p>
+<p>The best thing that could happen would be if people who were nervous about working in this way - who are maybe sometimes the blocker to this kind of collaboration that’s complex and emergent - could come into the work and understand that there is so much rigor that has to surround this. It’s not just some unusual idea coming together in different ways. There is so much rigor to this.</p>
+<blockquote class="pull">We need people who will push at the edges.</blockquote>
+</div>
+<div class="qa">
+<p class="question">Yes! Before we close, can I check, is there anything that you expected to come up today in this conversation that hasn’t yet or that you would like to add?</p>
+<p>It’s really hard to find the time to be part of these things. A lot of people who are doing this kind of work are doing it on the edge of their desks. But it’s just so difficult to be doing complex and collaborative work alongside your busy job and probably your home life and everything else that’s going on.</p>
+<p>I’m really lucky because I was seconded and working full time on the Regenerative Futures Fund. So something I’d say to future people wanting to do this kind of work is: if you’re really passionate about doing this kind of work, make it your main thing, even if it’s only for a short period of time.</p>
+</div>
+<div class="qa">
+<p class="question">Yeah, that’s so important. Finally, Leah, what meaning, if any, was made for you during this conversation?</p>
+<p>I probably wouldn’t have thought of this until we got to end this conversation, but I’m just realising how lucky I have been to have the freedom and the time to work on something so different and interesting alongside these other people - and to do this in parallel to the Regenerative Futures Fund. So I’m lucky to be in the right place at the right time.</p>
+</div><p class="outro">Thank you so much, Leah.</p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/journey/how-system</span>
+  </footer>
+</body>
+</html>

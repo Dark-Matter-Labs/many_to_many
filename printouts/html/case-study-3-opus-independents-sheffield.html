@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Opus Independents (Sheffield)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #F3FBFA;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#F3FBFA">
+    <p class="eyebrow">Case Study 3 · Complex Collaboration in Practice</p>
+    <h1>Opus Independents (Sheffield)</h1>
+    
+  </div>
+  <div class="context"><p>Opus is a worker-owned, worker-led social enterprise based in Sheffield. It acts as a hub for cultural activism, civic experimentation, and systems change. Locally, it’s best known for Now Then magazine and the Festival of Debate, but its work also spans publishing, participatory arts, democratic reform, and environmental regeneration.</p>
+<p>In recent years, Opus has been holding space for a growing web of collaborations – including the River Dôn Project, which brings together artists, ecologists, researchers and communities to rethink how we relate to rivers. They’ve also contributed to national projects like the emerging Unfurling Fund, drawing on their experience of building collaborations from the ground up.</p>
+<p>Opus’s story isn’t about one single project. It’s about how they’ve evolved their culture, partnerships, and governance models to match the complexity of the challenges they face. Their work touches neighbourhood-level climate adaptation, grassroots politics, bioregional governance, and regenerative infrastructure design – all issues that require collaboration across many organisations and perspectives.</p></div>
+<h2>What’s being disrupted?</h2>
+<p>James Lock, a director at Opus, describes Many-to-Many as both a philosophy and a set of practical tools. The key realisation was that the kind of systems work Opus wanted to do wasn’t possible for a single organisation. They needed ways of working that <strong>enabled collaboration across boundaries</strong>.</p>
+<p>For James, this isn’t about rejecting hierarchy for its own sake. It’s about creating governance and decision-making structures that suit complex, interconnected problems.</p>
+<p>At Opus, this has meant paying attention to:</p>
+<ul>
+<li><strong>How value is defined</strong>: for example, in the River Dôn project, exploring what it means to value nature and who holds responsibility for stewardship.</li>
+<li><strong>How governance works</strong>: experimenting with new civic infrastructure through the Sheffield City Goals project.</li>
+<li><strong>How decisions are made</strong>: testing tools like Loomio and Notion to support consent-based decision-making.</li>
+<li><strong>How trust is built</strong>: using relational practices like onboarding, role-setting, and collaborative risk analysis.</li>
+<li><strong>How value is shared</strong>: developing cultures of asset and risk sharing, not just relying on individual champions.</li>
+<li><strong>How learning happens</strong>: emphasising reflexivity, iteration, and cross-pollination.</li>
+</ul>
+<h2>What it looked like in practice</h2>
+<p>Internally, Opus has shifted towards more distributed governance, embedding shared decision-making and accountability into everyday culture. <strong>Structures are deliberately light and flexible</strong>, balancing coherence with adaptability. As a worker-owned co-op, responsibility for governance is shared through member roles and working groups.</p>
+<p>One example is the River Dôn Project, which brings together artists, scientists, and communities around bioregional governance and river restoration. Here, Opus chose not to formalise contracts too early. Instead, they let relationships lead, avoiding blockages that formal legal frameworks might have caused. As James put it:</p>
+<p>“We decided not to formalise the contract – because it would have undermined the trust we had. The clarity came from the relationships.”</p>
+<p>Opus has also fed their governance learning into national projects like the Unfurling Fund, which explores new ways of resourcing cultural and civic work.</p>
+<p>Across these experiments, Opus emphasises the need for strong learning infrastructure – <strong>shared reflection, transparent documentation, and regular check-ins</strong>. They are building this through projects like the UBI Lab Network, and by reimagining the role of their media platforms <em>Now Then</em> and the Festival of Debate.</p>
+<h2>What changed along the way</h2>
+<p>At first, Opus saw governance as a static backdrop – something to put in place and then leave alone. Over time, they’ve come to see it as a creative act, continually reshaped in relationship with others.</p>
+<p>They also realised that Many-to-Many tools could both enable leadership and collaboration, and protect against harmful forces (like rivalry between organisations or perverse incentives). This has required new capabilities: emotional literacy, systems thinking, and the ability to hold uncertainty.</p>
+<h2>What was (and still is) hard</h2>
+<ul>
+<li>Navigating when to stay informal vs. when to formalise, especially in formal environments.</li>
+<li>Balancing autonomy with accountability across distributed teams.</li>
+<li>Keeping documentation and learning live and relevant in real time.</li>
+<li>Working at ‘the speed of trust’ while also meeting funder or public deadlines.</li>
+<li>Translating across different languages, priorities, and problem sets to create shared understanding.</li>
+</ul>
+<h2>Insights and tips</h2>
+<ul>
+<li>Don’t rush to formalise: early contracts can undermine trust.</li>
+<li>Build learning infrastructure early: make time for reflection and course-correction.</li>
+<li>Design for affordances: create simple ways for people and organisations to connect.</li>
+<li>Stay rooted in place: national systems change is enriched by local grounding.</li>
+<li>Keep governance visible: name it, share it, and adapt it.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Opus continues to experiment at the intersection of culture, ecology, and democratic renewal. They’re part of a wider movement of place-based networks prototyping the governance systems needed for a regenerative, plural future.</p>
+<p>For James, the challenge is not just technical but relational. Many-to-Many approaches, he says, offer a way to hold that complexity with care and intention.</p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/learnings-from-the-field#case-studies</span>
+  </footer>
+</body>
+</html>

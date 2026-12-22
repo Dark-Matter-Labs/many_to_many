@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Engage with the long form – so much care went into it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #FFF4D6;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#FFF4D6">
+    <p class="eyebrow">Reflections from the Network</p>
+    <h1>Engage with the long form – so much care went into it</h1>
+    <p class="subtitle">A generative interview with Michelle Zucker, co-lead of Many-to-Many at Dark Matter Labs</p>
+  </div>
+  <figure class="portrait"><img src="../../public/michelle-zucker-portrait.jpg" alt="Michelle Zucker" /></figure><div class="intro"><p>Michelle Zucker has been the co-lead of the Many-to-Many work as part of the Beyond The Rules project since its inception, with a focus on emergent strategy and sensemaking.</p>
+<p>This interview was conducted by Sam Walby from the Generative Journalism Alliance. It forms part of a collaborative inquiry with the Many-To-Many Learning Network as it comes to a close in June 2026, and begins to seed possibilities for what comes next.</p></div>
+<div class="qa">
+<p class="question">[Sam] Hi Michelle, thanks for your time today. This is quite a simple opening question: why is this work important to you?</p>
+<p>[Michelle] I'm quite attracted to trying something - not over-theorizing it at the beginning, but just actually doing it. So I think what was important to me about this work is that we did something experimental. How successful we were is in some ways to me less important, or less relevant.</p>
+<p>It's important because I think the world needs it. Since as long as humans have existed, I think we've wanted to do things that require us to do it with other people, so then there will always be a question: How do we do it? Who should do it? Who gets to decide what we do? These are just fundamentals. And so we did an experiment to see if we could work out how to ask and answer those questions better.</p>
+</div>
+<div class="qa">
+<p class="question">Thank you for that. Were there any key features of this work that had the most life for you, and why?</p>
+<p>For me, we didn't have the right combination of capabilities, time and space to be able to do this in a fully collective way. What I think happened is that we had this amazing group of people and we had all these ideas, and then the pattern was that it would come back into Dark Matter Labs, we would do sense making and then we would kind of play it back in.</p>
+<blockquote class="pull">In my dream situation, what would have made it feel more alive is if we were doing collective sensemaking. But that is infinitely slower and perhaps it requires more bandwidth than people could have even given.</blockquote>
+<p>In my dream situation, what would have made it feel more alive is if we were doing collective sensemaking. But that is infinitely slower and perhaps it requires more bandwidth than people could have even given.</p>
+<p>So for me personally it kind of lacked some aliveness. However, I'm conscious that for very many other people there were lots of parts that spoke to what made them come alive. Being involved in some of the legal questions, for example - I think people really love this stuff, and there were people who were testing components of the many-to-many in their systems. I wasn't super close to that, but I think that would have also made me feel alive, and it definitely made some of the people feel alive. So perhaps it was my proximity, or lack thereof.</p>
+</div>
+<div class="qa">
+<p class="question">What insights came out of this work, or are still coming out of this work, that feel important to carry forwards?</p>
+<p>I think it's just a live problem. I think people are living this every day. None of us really know how to do it and the dominance of the current system has an energy force that drags you back to behaving in the status quo way.</p>
+<p>So I think the big insight, and perhaps where I saw people most alive, was when they had these things they were trying to solve in their real practice, in their real community, and there were some other people who were a bit nerdy on the same topic, and had someone to think about it with and to unpack it with. I think it was these interfaces where people were trying to put conceptual ideas into practice and they had other people who had similar issues and were trying to do a similar thing.</p>
+</div>
+<div class="qa">
+<p class="question">What, if anything, do you think the time spent together in the network made possible that wasn't possible before?</p>
+<p>I'm not sure! One would like to think it unlocked people's capability to do many-to-many work. I think it did for a few. I think for the people who were in the learning network, it was really generative and fruitful.</p>
+<p>What I hear - having put a lot of effort into constructing a website and constructing tools and giving other people who are outside of that 'bubble' access - [is that] those people ask for their hand to be held through this. But we have a plan to work on that. Dan from Huddlecraft is looking at doing some capability development work, so it's not like we were blind to it. But I think the project hasn't yet reached its potential for how it could make change beyond the bubble of people that were in it. I think this is super normal, and I think it's very cool that we did think about it, and there was budget for it, so maybe ask me in a year..!</p>
+<blockquote class="pull">I do think it was quite transformative. I do think it helped people see things in their own context in a different way. It helped them be with peers, it helped them be more imaginative. I think it expanded possibility for the people who are close to it, and that's kind of cool.</blockquote>
+<p>I do think it was quite transformative. I do think it helped people see things in their own context in a different way. It helped them be with peers, it helped them be more imaginative. I think it expanded possibility for the people who are close to it, and that's kind of cool.</p>
+</div>
+<div class="qa">
+<p class="question">What would you like to experience next in this work?</p>
+<p>I'm proud of what we did, and what I would like for it is for me to fade backwards and for it to have a life beyond one of the initiators. I think that's the mark of something that is more successful, that it can live beyond the people who started it. So that's what I would most like to see next. It's so valuable that other people want to pick up the mantle and evolve it, break it, reimagine it. I hope it has a life beyond me.</p>
+</div>
+<div class="qa">
+<p class="question">What might you need from others in the network for that to happen?</p>
+<p>Really nothing! I am really of the ilk - this goes deep to my core philosophy - that if something is valuable, people will use it. How they want to use it, and what they want to use it for, is kind of none of my business. For me, that's the point of things like the creative commons.</p>
+</div>
+<div class="qa">
+<p class="question">In what you've just described, what's the best thing that could happen?</p>
+<p>As it currently stands, we put an idea into the world, and I think it has some really interesting provocations, questions, tools and ways to try and access it. So in that regard, the best thing is that people use it and they find it valuable, and it helps them with their complex collaboration work.</p>
+<p>For the work that I'm now leading, it's more going into learning infrastructure. There's this whole concept that we set all these things up at day zero when we know the least, but as we go through an initiative, we're learning. And so what I'm interested in is how do we build feedback loops, so that what we're learning comes back. So for me the best thing that could come out of that is that it becomes really good food for the next evolution of thinking. We stand on the shoulders of everything that came before us.</p>
+</div>
+<div class="qa">
+<p class="question">What are we asking of next generations who might pick up some of this thinking and run with it?</p>
+<p>An ask I don't know if people can deliver on is: try to engage with it super deeply. Because there's so much richness. You might spend days reading it, but it might save you weeks or months in the practice.</p>
+<p>That's not an easy ask, because people want to read the quick version, but there's so much depth and cognition and care and painstaking patience that went into it. So yeah: engage with the long form.</p>
+</div>
+<div class="qa">
+<p class="question">Reflecting back on what we've talked about, what meaning has been made for you?</p>
+<p>We just don't make time for this stuff! We don't pause, you know. Building [the Many-to-Many System] website was so crazy - all the content, all the structure, all the coding. That's a culmination, a physical manifestation of the work. It's not the work, but it is like a crescendo of sorts. But then we just moved on to the next thing.</p>
+<p>So the meaning I'm making in this is we need to meaning make more regularly. And I think I have a slightly more rose-colored interpretation of the work after speaking with you, which is nice!</p>
+</div><p class="outro">Thanks very much for your time, Michelle.</p>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/journey/how-system</span>
+  </footer>
+</body>
+</html>

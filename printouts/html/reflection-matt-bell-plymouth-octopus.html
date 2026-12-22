@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Slow down the work so the relationships can grow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 16mm 17mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+    color: #5a5a5a;
+    font-size: 10.8pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+  a { color: #005fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Running header on every page */
+  .wordmark {
+    font-size: 9pt;
+    color: #005fff;
+    letter-spacing: .01em;
+    margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #005fff;
+    padding-bottom: 7px;
+  }
+  .wordmark .name { font-weight: 600; }
+  .wordmark .name b { color: #fa691a; font-weight: 600; }
+  .wordmark .sec { color: #5a5a5a; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Title band */
+  .band {
+    background: #FFF4D6;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 0 0 22px 0;
+    break-inside: avoid;
+  }
+  .band .eyebrow {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #054abf; font-weight: 600; margin: 0 0 8px 0;
+  }
+  .band h1 {
+    font-size: 19pt; line-height: 1.2; color: #005fff;
+    margin: 0; font-weight: 600;
+  }
+  .band .subtitle { margin: 10px 0 0 0; color: #5a5a5a; font-size: 11pt; }
+
+  h2 {
+    font-size: 14pt; color: #005fff; font-weight: 600;
+    margin: 24px 0 8px 0; break-after: avoid; line-height: 1.25;
+  }
+  h3 {
+    font-size: 11.5pt; color: #005fff; font-weight: 600;
+    margin: 16px 0 6px 0; break-after: avoid;
+  }
+  p { margin: 0 0 10px 0; }
+  strong, b { font-weight: 600; color: #3a3a3a; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin: 0 0 7px 0; }
+
+  blockquote.pull, blockquote.pt-quote {
+    color: #fa691a;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.4;
+    border-left: 3px solid #fa691a;
+    padding: 2px 0 2px 16px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .lead { font-size: 11.5pt; color: #5a5a5a; }
+
+  /* Reflections */
+  .portrait { float: right; width: 33%; margin: 0 0 14px 18px; break-inside: avoid; }
+  .portrait img { width: 100%; border-radius: 12px; display: block; }
+  .portrait figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; text-align: right; }
+  .intro p { font-size: 11.5pt; }
+  .qa { break-inside: avoid-column; }
+  .qa .question { font-weight: 600; color: #054abf; margin-top: 16px; }
+  .qa .interviewer { font-style: italic; color: #2f7cff; }
+  figure.inline-img { margin: 16px 0; break-inside: avoid; clear: both; }
+  figure.inline-img img { width: 100%; border-radius: 12px; display: block; }
+  figure.inline-img figcaption { font-size: 8pt; color: #5a5a5a; margin-top: 5px; }
+  .outro { font-style: italic; color: #054abf; margin-top: 18px; }
+
+  /* Tips */
+  .blurb { background: #FFF4D6; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px 0; break-inside: avoid; }
+  .blurb p { margin: 0; }
+  .tip { break-inside: avoid; margin-bottom: 6px; }
+  .remember { background: #FFE091; border-radius: 12px; padding: 18px 20px; margin-top: 22px; break-inside: avoid; }
+  .remember h2 { margin-top: 0; }
+
+  /* Case study context callout */
+  .context { background: #F3FBFA; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px 0; }
+  .context p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 26px; padding-top: 8px; border-top: 1px solid #ddd;
+    font-size: 8pt; color: #5a5a5a; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">
+    <span class="name">Many<b>-to-</b>Many System</span>
+    <span class="sec">Learnings from the Field</span>
+  </div>
+  <div class="band" style="background:#FFF4D6">
+    <p class="eyebrow">Reflections from the Network</p>
+    <h1>Slow down the work so the relationships can grow</h1>
+    <p class="subtitle">A generative interview with Matt Bell from Plymouth Octopus Project</p>
+  </div>
+  <figure class="portrait"><img src="../../public/matt-bell-portrait.jpg" alt="Matt Bell" /></figure><div class="intro"><p>Matt Bell is part of <a href="https://www.plymouthoctopus.org/">Plymouth Octopus</a>, an organisation supporting grassroots community action while also acting as a systems convenor in Plymouth. Matt has been part of the Many-to-Many Learning Network, bringing questions of collaboration, governance, community infrastructure and place-based systems change into the work.</p>
+<p>This interview was conducted by Tchiyiwe Chihana from the <a href="https://gjalliance.substack.com/">Generative Journalism Alliance</a>. It forms part of a collaborative inquiry with the Many-to-Many Learning Network as it comes to a close in June 2026, and begins to seed possibilities for what comes next.</p></div>
+<div class="qa">
+<p class="question">Tchiyiwe: Why is this work important to you?</p>
+<p>Matt: For me, it is absolutely foundational. I can't really see an issue that is of much more importance in terms of how we collectively think about the future. Who is in the room, whose voices are heard, what data is seen, how data is interpreted: all of that plays a fundamental role in how we respond to the issues we collectively face.</p>
+<p>At the moment, our ways of making collective decisions are often narrow. The people who come together to make decisions are usually a narrow set of interests. So the Many-to-Many Learning Network was another exploration of how we might come together differently.</p>
+<p>And it was a bit meta, wasn't it? It was about how you come together to make decisions about how you come together.</p>
+</div>
+<div class="qa">
+<p class="question">Which key features had the most life for you, and why?</p>
+<p>I find it really helpful to have different contexts where I am looking at similar problems. When we joined Many-to-Many, we were in the middle of a programme called <a href="https://belonginplymouth.org.uk/">Belong in Plymouth</a>, which was a collaboration rooted in community and belonging. I was also sitting within POP as an organisation. Many-to-Many offered a space that helped crystallise and clarify observations I was taking from those different contexts.</p>
+<p>Some of the bits that were most alive for me were also the bits I struggled with most. The language, for example. There were moments when I would be in meetings and feel stupid, because I didn't understand the gap between what was being said and how I could translate that back into my experience.</p>
+<p>That made me reflect on my own language. What am I like when I'm using language in Plymouth? POP gets pushback sometimes. When you are on the receiving end of that, it makes you feel stupid. It makes you think, 'Hang on, I don't think I'm stupid, but I'm definitely not understanding this.' There was a real push and pull around that.</p>
+</div>
+<div class="qa">
+<p class="question">What insights are arising for you through the work?</p>
+<p>One of the insights I have taken from the Learning Network is the phasing of work. You cannot just leap to the endpoint; we will do this phase, then this, then that. As a direct result of this work, and reflections from other work, we put together some <a href="https://www.manytomany.systems/tools/role-cards-as-a-way-to-fluidly-distribute-responsibilities">collaboration cards</a>. If you take seriously the idea of phasing the development of working together, then you have to track it right back to the starting conversations. How we conduct those starting conversations matters. They either set you off on one route or another.</p>
+<p>If we want the route to end up in a more collaborative setting, we need conversations at the start that begin to lay the seeds for some of the heavier conversations later on.</p>
+<p>The other thing always alive was people. A massive part of this work has been the realisation that it was too quick. We didn't have the time or capacity to chew through everything together as a network. So things had to be taken away, shaped into something, and then brought back for us to work through.</p>
+<blockquote class="pull">Time and capacity is the strongest running reflection through all of our work. We need to slow down in order to speed up. Slow down the work so that the relationships, the sensemaking, the understanding and the learning can grow and build together.</blockquote>
+<p>Time and capacity is the strongest running reflection through all of our work. We need to slow down in order to speed up. Slow down the work so that the relationships, the sensemaking, the understanding and the learning can grow and build together.</p>
+<p>If you don't have time to connect with each other, particularly if there is difference, things struggle at some point.</p>
+</div>
+<div class="qa">
+<p class="question">What felt different to traditional approaches? What were the differences that made the difference?</p>
+<p>The obvious difference is that the work was conscious of the need to have the conversation. The very framing of the work was that the way we make decisions, govern and organise is not working. It is not something people want to concentrate on, because the pressure on delivery is so great that you don't have time to think about how you make decisions, who is involved, or how to involve people more deeply. The framing itself made it different.</p>
+<p>Working with people like Annette, Michelle and Angela was also different. I know they might say, 'It's not our skillset to hold people,' but actually they did it well. They were good at synthesis, moving the conversation through people, and listening to feedback and responses. That is unusual.</p>
+<p>One of the big differences was having a core team willing to sit in the discomfort of things not working, or things being difficult, and still stay connected to a group of people bringing their own insight.</p>
+</div>
+<div class="qa">
+<p class="question">What insights arose, or are arising for you, through your journey with the network?</p>
+<p>One of the things I am struck by is the layered similarity between the infrastructures needed for community and those needed for collaboration. We have been asking: what is community? As an organisation that supports community, if we don't have a practised perspective on different definitions of community, how people see it differently, and how we communicate the value we think we bring to it, then we are missing something. That has brought out a set of infrastructures that might be useful when building community: capacity building, governance, finance and funding, relational skills and capacity, communication, listening and voice, sensemaking, participation.</p>
+<p>When I look at those infrastructures, I can translate them almost one-to-one into collaboration at whatever level. We need to understand how we communicate and work through conflict and disagreement. We need to listen to one another and make collective sense of what we are hearing, both from what we bring into the room and from the data visible around us. We need to think about how we make decisions together. Is it consensus? Is it voting? How do we build relationships with one another so that we can develop the level of trust necessary to do the work?</p>
+<p>I don't think we can successfully collaborate at a strategic place-based level if we haven't started to build these capabilities from community. We could be building all this amazing strategic collaborative capacity, but as soon as it hits the ground with people, it is going to fall over if it reproduces the same patterns as current systems which often build above and then translate that into people.</p>
+</div>
+<div class="qa">
+<p class="question">What did your time together in the network make possible that wasn't possible before?</p>
+<p>It made possible the time to reflect. Without that space, and without the triangulation between different contexts, I don't think the collaboration cards would have come together in the way they did.</p>
+<p>It is not that Many-to-Many directly resulted in the collaboration cards. But the time, space, reassurance and affirmation made them possible.</p>
+<p>It also helped build the narrative in my own head. When you talk about this stuff, some things that come out of your mouth make sense and some things don't. You hear yourself and adapt. There is a reason we didn't call them 'Many-to-Many cards.' What does that mean to most people? Collaboration has meaning. It doesn't capture everything Many-to-Many might be, but it gives people a way in.</p>
+</div>
+<div class="qa">
+<p class="question">What would you like to experience next in this work?</p>
+<p>My dream would be for the area and region I live and work in to start holding these central questions about strategic collaboration as things we cannot take for granted.</p>
+<p>We need to think about the impacts and implications of how we make decisions, how we communicate, how we allow money to flow. Nobody questions these things. People say, 'This is how things have to happen,' and it feels too hard to change anything.</p>
+<p>Relationally, it is hard. But technically, it is often the easy bit. Outside that dream, I would like to see connections within Plymouth, and across different places in the UK, begin to hold these questions outside the official spaces. That is where the language can be built outside current methodologies and traditional approaches.</p>
+</div>
+<div class="qa">
+<p class="question">What steps would you be willing to take towards that?</p>
+<p>To keep inviting people into conversations that hold these questions as central. That is probably the most I can do: personally, and through work, keep trying to find the time and capacity to ask the questions and invite people into spaces where we recognise that this stuff is important to how we address the challenges we face.</p>
+</div>
+<div class="qa">
+<p class="question">What would you need from those around you to make those next steps as successful as possible?</p>
+<p>People who can help me be more effective. I can get quite earnest, frustrated and angry. Both of those things are unhelpful. I need people who can help keep me true to myself, and people I can work with to maximise our collective and conscious impact on these conversations. People who can be there, helping hold the questions together.</p>
+</div>
+<div class="qa">
+<p class="question">What is the best thing that could happen?</p>
+<p>There is a practical and dreamlike version of this for me. Above Plymouth, you have Dartmoor. It is a special place, and it is also a natural service provider. The peat bogs store water and release it at a pace that is helpful to the rivers around it.</p>
+<p>The peat bogs are drying up and the source of water is becoming problematic. As water comes off Dartmoor and the fields, it gets polluted. Then we spend money cleaning it, affecting our collective costs, fishing in the Sound, and the dockyard, which is strategically significant for the UK.</p>
+<p>Go to Dartmoor and say, let's protect the peat bogs. But the farmers and commoners who have farmed the land for generations may lose grassland for their cows and sheep. That directly affects their livelihoods. So how do we build a water and food system together that allows something magical to happen?</p>
+<p>I don't believe that is a problem that cannot be solved. None of our interests are for anyone to lose their livelihood or about destroying the peat bogs. We are all impacted by that system. So how might we redesign that system in a way that allows the next generation to take it another step?</p>
+<p>That would be my dream: over the next 10 or 15 years, we have the conversations and the ways of working necessary to unlock and unstick what currently feels completely stuck.</p>
+</div>
+<div class="qa">
+<p class="question">Where are others already birthing some of these things?</p>
+<p>I think people are using the code for the future in the present all the time. Covid almost uninstalled the operating system for a period. We saw some things that were not good, but we also saw people coming together. The code for the future exists in us all right now.</p>
+<p>It pops up in places like <a href="https://www.nudge.community/">Nudge</a> doing collective buying on Union Street; in farmers starting regenerative farming and in businesses saying, actually, we need to care for our staff. There is a commonality to where it appears. It reflects a set of values: sharing, a bigger 'we', and a sense that what matters is already inside us.</p>
+<blockquote class="pull">My ask of future generations would be: Recognise the things inside us that make it all work, and notice the things inside us that get in the way. If we can do that, we suddenly make the possible appear everywhere. Because we have all got it in us. Let's allow it to become free.</blockquote>
+<p>My ask of future generations would be: Recognise the things inside us that make it all work, and notice the things inside us that get in the way. If we can do that, we suddenly make the possible appear everywhere. Because we have all got it in us. Let's allow it to become free.</p>
+</div>
+  <footer>
+    <span>manytomany.systems</span>
+    <span>manytomany.systems/journey/how-system</span>
+  </footer>
+</body>
+</html>
