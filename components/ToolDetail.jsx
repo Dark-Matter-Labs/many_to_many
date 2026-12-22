@@ -4,6 +4,7 @@ import SanityImage from '@/components/SanityImage';
 import { demandMailto } from '@/lib/site';
 import { urlForImage } from '@/sanity/lib/image';
 import styles from './ToolDetail.module.css';
+import DownloadGate from '@/components/downloads/DownloadGate';
 
 const TAG_COLORS = {
   tool: 'bg-[#e6b7ff] text-blue-800',
@@ -24,6 +25,21 @@ function trackEvent(name, properties) {
   } catch {
     // Analytics must never break the page
   }
+}
+
+function ImageLink({ isGated, href, download, onOpen, children }) {
+  if (isGated) {
+    return (
+      <DownloadGate href={href} download={download} onOpen={onOpen}>
+        {children}
+      </DownloadGate>
+    );
+  }
+  return (
+    <a target="_blank" rel="noopener noreferrer" href={href} onClick={onOpen}>
+      {children}
+    </a>
+  );
 }
 
 export default function ToolDetail({
@@ -63,11 +79,11 @@ export default function ToolDetail({
         <div className={styles.imageCard}>
           {imageUrl ? (
             <div className="relative h-48 w-full sm:h-80 md:h-[21rem]">
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
+              <ImageLink
+                isGated={Boolean(cta)}
                 href={link}
-                onClick={() => handleCtaClick('Tool detail image click')}
+                download={title}
+                onOpen={() => handleCtaClick('Tool detail image click')}
               >
                 <SanityImage
                   image={coverImage}
@@ -80,7 +96,7 @@ export default function ToolDetail({
                   quality={85}
                   blurDataURL={metadata?.lqip}
                 />
-              </a>
+              </ImageLink>
             </div>
           ) : (
             <div className="bg-grey-200 text-grey-600 flex h-64 items-center justify-center rounded-md">
@@ -126,15 +142,14 @@ export default function ToolDetail({
       {/* Bottom: CTA */}
       <div className="order-3 flex justify-center lg:col-span-12">
         {cta ? (
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
+          <DownloadGate
             href={link}
+            download={title}
             className={styles.ctaButton + ' font-galosText'}
-            onClick={() => handleCtaClick(cta.event + title)}
+            onOpen={() => handleCtaClick(cta.event + title)}
           >
             {cta.label} →
-          </a>
+          </DownloadGate>
         ) : (
           <a
             href={demandMailto(title)}

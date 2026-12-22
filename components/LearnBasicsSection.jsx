@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DownloadGate from '@/components/downloads/DownloadGate';
 import Image from 'next/image';
 import { CurvedArrow } from '@/components/CurvedArrow';
 import styles from './LearnBasicsSection.module.css';
@@ -67,14 +68,13 @@ export default function LearnBasicsSection() {
                     step by step with the Field Guide.
                   </p>
 
-                  <a
+                  <DownloadGate
                     href="/M2M_System_Field_Guide.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download="the Field Guide"
                     className="bg-grey-50 text-regular flex w-fit items-center gap-1 rounded-full px-8 py-3 text-blue-800 transition-all duration-300 hover:bg-blue-400"
                   >
                     Read online →
-                  </a>
+                  </DownloadGate>
                 </div>
               </div>
             </div>
@@ -171,12 +171,14 @@ export default function LearnBasicsSection() {
               complex work and/or who want to disrupt norms around value,
               ownership, risk and power.
             </p>
-            <a
+            <DownloadGate
               href="/M2M_System_Field_Guide.pdf"
+              download="the Field Guide"
+              target="_self"
               className="text-warm-grey text-regular hover:bg-dark-blue my-8 flex w-fit items-center gap-1 rounded-full bg-blue-800 px-8 py-3 transition-all duration-300"
             >
               Download the Field Guide →
-            </a>
+            </DownloadGate>
           </div>
         </div>
 
