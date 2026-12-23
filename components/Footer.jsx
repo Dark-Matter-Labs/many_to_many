@@ -102,7 +102,7 @@ function Footer() {
                           rel="noopener noreferrer"
                           className="text-blue-600 underline"
                         >
-                          Creative Commons BY-NC-SA 4.0 License
+                          Creative Commons BY-NC 4.0
                         </a>{' '}
                         license.
                       </li>
