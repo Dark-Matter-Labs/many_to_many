@@ -1,5 +1,5 @@
 #!/bin/bash
-# Convert each generated HTML file to a print-ready A4 PDF using headless Chrome.
+# Convert each generated HTML file (A4) and card to a print-ready PDF using headless Chrome.
 set -e
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -7,7 +7,7 @@ HTML="$DIR/html"
 PDF="$DIR/pdf"
 mkdir -p "$PDF"
 
-for f in "$HTML"/*.html; do
+for f in "$HTML"/*.html "$DIR"/cards/*.html; do
   name="$(basename "${f%.html}")"
   echo "→ $name.pdf"
   "$CHROME" --headless --disable-gpu --no-pdf-header-footer \
